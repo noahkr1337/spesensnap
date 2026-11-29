@@ -43,3 +43,10 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
   - Rechtecke ohne X/Y → explizit 0.
 - Ergebnis: App-Prüfung 0 Formelfehler; Vorschau zeigt Start (Kennzahlen 1/1/1) und Meine Belege (5 Testbelege mit Status-Chips).
 - Offen: neueste Version (10) veröffentlichen, dann Handytest inkl. Kamera.
+
+## 29.11.2026 – Phase 4: Freigabe-Flow
+- App-Version 10 (0 Formelfehler) veröffentlicht.
+- In der Lösung angelegt: Umgebungsvariable `ssn_StandardGenehmiger`, Verbindungsreferenzen `ssn_Dataverse` und `ssn_Genehmigungen`, Cloud-Flow „SSN Freigabe starten“ (per Dataverse-API, Definition in flows/).
+- Entscheidung: keine E-Mail-Benachrichtigung (kein Outlook/Teams mit dem Uni-Konto; Mail-Connector bewusst nicht genutzt). Info läuft über App-Status und Genehmigungscenter.
+- Tests: Einreichen, Genehmigen, Ablehnen mit Kommentar, Standardgenehmiger, erneutes Einreichen nach Ablehnung – alle bestanden. Catch-Pfad noch nicht provoziert.
+- Testbeleg SP-01005 („Parkhaus Testplatz (Fallback-Test)“, Antragsteller max.muster@beispiel.de) neu angelegt.
