@@ -50,3 +50,11 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - Entscheidung: keine E-Mail-Benachrichtigung (kein Outlook/Teams mit dem Uni-Konto; Mail-Connector bewusst nicht genutzt). Info läuft über App-Status und Genehmigungscenter.
 - Tests: Einreichen, Genehmigen, Ablehnen mit Kommentar, Standardgenehmiger, erneutes Einreichen nach Ablehnung – alle bestanden. Catch-Pfad noch nicht provoziert.
 - Testbeleg SP-01005 („Parkhaus Testplatz (Fallback-Test)“, Antragsteller max.muster@beispiel.de) neu angelegt.
+
+## 29.11.2026 – Phase 5: KI-Belegerkennung
+- AI Builder „Receipt Scanning Model“ per Dataverse-Aktion `Predict` getestet. Das Modell liefert Händler, Datum, Summe, MwSt, Trinkgeld und Uhrzeit, aber keine Währung.
+- 15 Testbelege gemessen: Händler 15/15, Datum 14/15, Betrag 14/15, MwSt 11/15, Ø 4,7 s. Details in ki/README.md, Werte in der Messtabelle.
+- Einbau in die App: Datenquelle „Belegverarbeitung“; btnWeiter ruft `Predict` auf und befüllt die Felder vor, Fallback KI-Status „Fehlgeschlagen“. App-Prüfung 0 Fehler, Version 11 veröffentlicht.
+- Problem: Feldwerte sind Records (`.Value.Text`), nicht Text → `ki.Total.Value.Text`, Umrechnung mit `Value(…, "de-DE")`.
+- Hinweis von Power Apps: kein Copilot-Credit-/AI-Builder-Guthaben in der Umgebung eingetragen; Aufrufe liefen trotzdem (je 8 Copilot Credits laut Antwort).
+- Offen: Handytest (Kamera → KI-Vorschlag → einreichen), Stoppuhr-Vergleich manuell vs. KI (je 5 Belege).

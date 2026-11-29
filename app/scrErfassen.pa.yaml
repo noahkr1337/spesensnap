@@ -1,5 +1,5 @@
-# Nach dem Einfügen: Einfügen → Medien → „Bild hinzufügen“ (Add picture) auf diesen Screen ziehen.
-# Studio legt dabei UploadedImage1 und AddMediaButton1 an. Position: X 24, Y 180, Breite Parent.Width - 48, Höhe 520.
+# Benötigt die Datenquellen Spesenbelege und das AI-Builder-Modell „Belegverarbeitung“ (Daten → Daten hinzufügen → „Beleg“).
+# „Bild hinzufügen“ (UploadedImage1/AddMediaButton1) liegt auf diesem Screen.
 Screens:
   scrErfassen:
     Properties:
@@ -65,15 +65,29 @@ Screens:
             Height: =72
             OnSelect: |-
               =UpdateContext({locBusy: true});
+              // 1. Entwurf mit Foto anlegen
               Set(gblBeleg, Patch(Spesenbelege, Defaults(Spesenbelege), {
                   'Beleg-Foto': UploadedImage1.Image,
                   'Antragsteller (E-Mail)': User().Email,
                   Belegstatus: 'Belegstatus (Spesenbelege)'.Entwurf
               }));
+              // 2. KI-Vorschlag (AI Builder, vorgefertigtes Belegmodell); bei Fehler Handeingabe
+              IfError(
+                  With({ki: Belegverarbeitung.Predict(UploadedImage1.Image).Fields},
+                      Set(gblBeleg, Patch(Spesenbelege, gblBeleg, {
+                          Händler: ki.MerchantName.Value.Text,
+                          Belegdatum: IfError(DateValue(ki.TransactionDate.Value.Text), Blank()),
+                          Bruttobetrag: IfError(Value(Trim(Substitute(Substitute(ki.Total.Value.Text, "EUR", ""), "€", "")), "de-DE"), Blank()),
+                          'MwSt-Betrag': IfError(Value(Trim(Substitute(Substitute(ki.Tax.Value.Text, "EUR", ""), "€", "")), "de-DE"), Blank()),
+                          'KI-Status': 'KI-Status (Spesenbelege)'.Erkannt
+                      }))
+                  ),
+                  Set(gblBeleg, Patch(Spesenbelege, gblBeleg, {'KI-Status': 'KI-Status (Spesenbelege)'.Fehlgeschlagen}))
+              );
               UpdateContext({locBusy: false});
-              If(IsEmpty(Errors(Spesenbelege)),
-                  Navigate(scrPruefen, ScreenTransition.Fade),
-                  Notify("Speichern fehlgeschlagen. Bitte erneut versuchen.", NotificationType.Error))
+              If(IsBlank(gblBeleg.Spesenbeleg),
+                  Notify("Speichern fehlgeschlagen. Bitte erneut versuchen.", NotificationType.Error),
+                  Navigate(scrPruefen, ScreenTransition.Fade))
       - lblBusyErfassen:
           Control: Label
           Properties:
