@@ -1,0 +1,269 @@
+Screens:
+  scrAuswertung:
+    Properties:
+      Fill: =cBg
+      OnVisible: |-
+        =If(!(IstBuchhaltung || IstGenehmiger), Notify("Die Auswertung ist für Genehmiger und Buchhaltung.", NotificationType.Warning));
+        ClearCollect(colZeitraum, AddColumns(Filter(Spesenbelege, Belegdatum >= dpAuswVon.SelectedDate, Belegdatum <= dpAuswBis.SelectedDate), KatName, Coalesce(Kategorie.Name, "Ohne Kategorie")));
+        ClearCollect(colAusgaben, AddColumns(GroupBy(Filter(colZeitraum, Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt || Belegstatus = 'Belegstatus (Spesenbelege)'.Ausgezahlt), KatName, Zeilen), Summe, Sum(Zeilen, Bruttobetrag), Anzahl, CountRows(Zeilen)))
+    Children:
+      - recHeaderAusw:
+          Control: Rectangle
+          Properties:
+            Fill: =cPrimary
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =96
+      - icoZurueckAusw:
+          Control: Classic/Icon
+          Variant: ChevronLeft
+          Properties:
+            Icon: =Icon.ChevronLeft
+            OnSelect: =Navigate(scrStart, ScreenTransition.Fade)
+            AccessibleLabel: ="Zurück zur Startseite"
+            Color: =RGBA(255, 255, 255, 1)
+            X: =8
+            Y: =28
+            Width: =48
+            Height: =48
+      - lblTitelAusw:
+          Control: Label
+          Properties:
+            Text: ="Auswertung"
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =20
+            X: =64
+            Y: =32
+            Width: =Parent.Width - 88
+            Height: =40
+      - lblAuswVon:
+          Control: Label
+          Properties:
+            Text: ="Von"
+            Color: =cMuted
+            Size: =13
+            X: =24
+            Y: =108
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - lblAuswBis:
+          Control: Label
+          Properties:
+            Text: ="Bis"
+            Color: =cMuted
+            Size: =13
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =108
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - dpAuswVon:
+          Control: Classic/DatePicker
+          Properties:
+            DefaultDate: =Date(Year(Today()), Month(Today()), 1)
+            OnChange: |-
+              =ClearCollect(colZeitraum, AddColumns(Filter(Spesenbelege, Belegdatum >= dpAuswVon.SelectedDate, Belegdatum <= dpAuswBis.SelectedDate), KatName, Coalesce(Kategorie.Name, "Ohne Kategorie")));
+              ClearCollect(colAusgaben, AddColumns(GroupBy(Filter(colZeitraum, Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt || Belegstatus = 'Belegstatus (Spesenbelege)'.Ausgezahlt), KatName, Zeilen), Summe, Sum(Zeilen, Bruttobetrag), Anzahl, CountRows(Zeilen)))
+            AccessibleLabel: ="Zeitraum von"
+            X: =24
+            Y: =132
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - dpAuswBis:
+          Control: Classic/DatePicker
+          Properties:
+            DefaultDate: =Today()
+            OnChange: |-
+              =ClearCollect(colZeitraum, AddColumns(Filter(Spesenbelege, Belegdatum >= dpAuswVon.SelectedDate, Belegdatum <= dpAuswBis.SelectedDate), KatName, Coalesce(Kategorie.Name, "Ohne Kategorie")));
+              ClearCollect(colAusgaben, AddColumns(GroupBy(Filter(colZeitraum, Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt || Belegstatus = 'Belegstatus (Spesenbelege)'.Ausgezahlt), KatName, Zeilen), Summe, Sum(Zeilen, Bruttobetrag), Anzahl, CountRows(Zeilen)))
+            AccessibleLabel: ="Zeitraum bis"
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =132
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - lblAuswSummeWert:
+          Control: Label
+          Properties:
+            Text: =Text(Sum(colAusgaben, Summe), "#,##0.00") & " €"
+            Color: =cSuccess
+            Fill: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Align: =Align.Center
+            Size: =24
+            X: =24
+            Y: =196
+            Width: =(Parent.Width - 60) / 2
+            Height: =64
+      - lblAuswSummeText:
+          Control: Label
+          Properties:
+            Text: ="Abgerechnet im Zeitraum"
+            Color: =cMuted
+            Fill: =RGBA(255, 255, 255, 1)
+            Align: =Align.Center
+            Size: =13
+            X: =24
+            Y: =260
+            Width: =(Parent.Width - 60) / 2
+            Height: =36
+      - lblAuswOffenWert:
+          Control: Label
+          Properties:
+            Text: =CountRows(Filter(colZeitraum, Belegstatus = 'Belegstatus (Spesenbelege)'.Eingereicht))
+            Color: =cWarn
+            Fill: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Align: =Align.Center
+            Size: =24
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =196
+            Width: =(Parent.Width - 60) / 2
+            Height: =64
+      - lblAuswOffenText:
+          Control: Label
+          Properties:
+            Text: ="Warten auf Freigabe"
+            Color: =cMuted
+            Fill: =RGBA(255, 255, 255, 1)
+            Align: =Align.Center
+            Size: =13
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =260
+            Width: =(Parent.Width - 60) / 2
+            Height: =36
+      - lblAuswDauerWert:
+          Control: Label
+          Properties:
+            Text: |-
+              =With({d: Filter(colZeitraum, !IsBlank('Eingereicht am') && !IsBlank('Entschieden am'))}, If(IsEmpty(d), "–", With({m: Average(d, DateDiff('Eingereicht am', 'Entschieden am', TimeUnit.Minutes))}, If(m < 1440, Text(m / 60, "0.0") & " Std.", Text(m / 1440, "0.0") & " Tage"))))
+            Color: =cPrimary
+            Fill: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Align: =Align.Center
+            Size: =24
+            X: =24
+            Y: =312
+            Width: =(Parent.Width - 60) / 2
+            Height: =64
+      - lblAuswDauerText:
+          Control: Label
+          Properties:
+            Text: ="Ø Dauer bis zur Entscheidung"
+            Color: =cMuted
+            Fill: =RGBA(255, 255, 255, 1)
+            Align: =Align.Center
+            Size: =13
+            X: =24
+            Y: =376
+            Width: =(Parent.Width - 60) / 2
+            Height: =36
+      - lblAuswQuoteWert:
+          Control: Label
+          Properties:
+            Text: |-
+              =With({ab: CountRows(Filter(colZeitraum, Belegstatus = 'Belegstatus (Spesenbelege)'.Abgelehnt)), ent: CountRows(Filter(colZeitraum, Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt || Belegstatus = 'Belegstatus (Spesenbelege)'.Ausgezahlt || Belegstatus = 'Belegstatus (Spesenbelege)'.Abgelehnt))}, If(ent = 0, "–", Text(Round(100 * ab / ent, 0)) & " %"))
+            Color: =cDanger
+            Fill: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Align: =Align.Center
+            Size: =24
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =312
+            Width: =(Parent.Width - 60) / 2
+            Height: =64
+      - lblAuswQuoteText:
+          Control: Label
+          Properties:
+            Text: ="Ablehnungsquote"
+            Color: =cMuted
+            Fill: =RGBA(255, 255, 255, 1)
+            Align: =Align.Center
+            Size: =13
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =376
+            Width: =(Parent.Width - 60) / 2
+            Height: =36
+      - lblKatTitel:
+          Control: Label
+          Properties:
+            Text: ="Ausgaben nach Kategorie"
+            FontWeight: =FontWeight.Semibold
+            Color: =cText
+            Size: =16
+            X: =24
+            Y: =428
+            Width: =Parent.Width - 48
+            Height: =36
+      - galKat:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            Items: =Sort(colAusgaben, Summe, SortOrder.Descending)
+            AccessibleLabel: ="Ausgaben nach Kategorie"
+            TemplateSize: =72
+            TemplatePadding: =0
+            X: =0
+            Y: =468
+            Width: =Parent.Width
+            Height: =Parent.Height - 468 - 64
+          Children:
+            - lblKatName:
+                Control: Label
+                Properties:
+                  Text: =ThisItem.KatName & " (" & ThisItem.Anzahl & If(ThisItem.Anzahl = 1, " Beleg)", " Belege)")
+                  FontWeight: =FontWeight.Semibold
+                  Size: =14
+                  X: =24
+                  Y: =6
+                  Width: =Parent.TemplateWidth - 48 - 130
+                  Height: =30
+            - lblKatSumme:
+                Control: Label
+                Properties:
+                  Text: =Text(ThisItem.Summe, "#,##0.00") & " €"
+                  FontWeight: =FontWeight.Semibold
+                  Align: =Align.Right
+                  Size: =14
+                  X: =Parent.TemplateWidth - 24 - 130
+                  Y: =6
+                  Width: =130
+                  Height: =30
+            - recKatSpur:
+                Control: Rectangle
+                Properties:
+                  Fill: =RGBA(225, 223, 221, 1)
+                  X: =24
+                  Y: =42
+                  Width: =Parent.TemplateWidth - 48
+                  Height: =16
+            - recKatBalken:
+                Control: Rectangle
+                Properties:
+                  Fill: =cPrimary
+                  X: =24
+                  Y: =42
+                  Width: =Max(8, (Parent.TemplateWidth - 48) * ThisItem.Summe / Max(1, Max(colAusgaben, Summe)))
+                  Height: =16
+      - lblLeerAusw:
+          Control: Label
+          Properties:
+            Text: ="Keine abgerechneten Belege im Zeitraum."
+            Visible: =IsEmpty(colAusgaben)
+            Color: =cMuted
+            Size: =14
+            X: =24
+            Y: =476
+            Width: =Parent.Width - 48
+            Height: =36
+      - lblAuswHinweis:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Berechnet in der App (bis 2000 Belege). Für große Datenmengen: Power BI."
+            Color: =cMuted
+            Size: =11
+            X: =24
+            Y: =Parent.Height - 56
+            Width: =Parent.Width - 48
+            Height: =40

@@ -1,4 +1,4 @@
-# SpesenSnap – App-Code (Phase 3–6)
+# SpesenSnap – App-Code (Phase 3–7)
 
 **Stand 29.11.2026:** Die App ist in der Umgebung „SpesenSnap Dev“ (Lösung SpesenSnap) bereits angelegt. Die Screens wurden per Generator direkt in die App-Datei geschrieben und als Lösung importiert. Die App-Prüfung meldet 0 Formelfehler. Die Einfüge-Anleitung unten ist nur noch der Weg für einen Neuaufbau von Hand.
 
@@ -14,7 +14,8 @@ Sieben Screens als Power-Apps-Quellcode (pa.yaml, Schema v3.0, gegen das offizie
 | scrMeineBelege.pa.yaml | Meine Belege | Liste mit Suche und Statusfilter |
 | scrDetail.pa.yaml | Belegdetail | Foto, Felder, Verlauf, Kommentar, überarbeiten |
 | scrFreigaben.pa.yaml | Freigaben | offene Belege für Genehmiger (nur Genehmiger/Admin) |
-| scrBuchhaltung.pa.yaml | Buchhaltung | genehmigte Belege im Zeitraum, als ausgezahlt markieren |
+| scrBuchhaltung.pa.yaml | Buchhaltung | genehmigte Belege im Zeitraum, als ausgezahlt markieren, CSV-Export |
+| scrAuswertung.pa.yaml | Auswertung | 4 Kennzahlen und Balken „Ausgaben nach Kategorie“ für einen Zeitraum |
 
 ## Einfügen in Power Apps Studio (ca. 15 Minuten)
 
@@ -40,3 +41,12 @@ Sieben Screens als Power-Apps-Quellcode (pa.yaml, Schema v3.0, gegen das offizie
 - **scrFreigaben / lblFrInfo:** zeigt „· erinnert TT.MM.“ aus der Spalte „Letzte Erinnerung“.
 - **scrBuchhaltung:** „CSV kopieren“ plus Rückfall-Panel (recCsvPanel, lblCsvHinweis, txtCsv, btnCsvSchliessen), falls die Zwischenablage gesperrt ist.
 - **Galerien:** Jedes Element in galBelege, galFreigaben und galBuch navigiert direkt mit `Set(gblBeleg, ThisItem); Navigate(scrDetail, …)`.
+
+## Ergänzungen Phase 7 (30.11.2026)
+
+- **scrAuswertung** (neu, für Genehmiger und Buchhaltung, Knopf „Auswertung“ auf der Startseite):
+  - Zeitraum Von/Bis (Standard: aktueller Monat). Beim Öffnen und bei jeder Datumsänderung werden zwei Collections gefüllt: `colZeitraum` (Belege im Zeitraum) und `colAusgaben` (abgerechnete Belege nach Kategorie, per `GroupBy`).
+  - Kennzahlen: abgerechnete Summe (genehmigt + ausgezahlt), Belege, die auf Freigabe warten, Ø Dauer vom Einreichen bis zur Entscheidung, Ablehnungsquote.
+  - Diagramm als Galerie mit Balken (Breite = Anteil am größten Wert) statt Diagramm-Steuerelement: lesbar am Handy, Beträge stehen direkt daneben.
+  - Grenze: läuft im Speicher der App (Datenzeilenlimit 2000). Für große Datenmengen wäre Power BI der richtige Weg.
+- Stolperstein: `Text(x, "0%")` rechnet in Power Apps nicht in Prozent um, sondern hängt nur ein %-Zeichen an. Richtig: `Text(Round(100 * x, 0)) & " %"`.

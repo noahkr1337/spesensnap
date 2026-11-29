@@ -71,3 +71,10 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - Problem: Nach einem Studio-Durchlauf reagierten Galerie-Einträge nicht mehr auf Tippen (`Select(Parent)` ohne OnSelect der Galerie). Lösung: Jedes Element in den drei Galerien navigiert direkt zu scrDetail.
 - App per Lösungsimport aktualisiert (live), beide Flows aktiv.
 - Offen: Catch-Pfad des Freigabe-Flows provozieren, Handytest.
+
+## 30.11.2026 – Phase 7a: Auswertung in der App
+- Neuer Screen „Auswertung“ (Genehmiger/Buchhaltung): Zeitraum, 4 Kennzahlen, Balken nach Kategorie. Knopf auf der Startseite. Per Lösungsimport live.
+- Gegencheck November mit Dataverse-Abfrage: Summe 84,49 € (3 Belege), 1 wartend, Ø 6,45 Std. bis zur Entscheidung, Ablehnungsquote 25 % (1 von 4) – alle vier Werte stimmen. Screenshot: docs/screenshots/auswertung.png.
+- Problem: „Teilung durch null“ beim ersten Laden (Balkenbreite, solange die Collection leer ist) → Nenner mit `Max(1, …)` abgesichert.
+- Problem: Ablehnungsquote zeigte 0 % statt 25 %, weil `Text(…, "0%")` nicht mit 100 multipliziert → `Text(Round(100 * ab / ent, 0)) & " %"`.
+- Power BI (7.2) bewusst weggelassen: bräuchte Power BI Desktop lokal; im README als Ausbaustufe genannt.

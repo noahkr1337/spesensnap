@@ -182,6 +182,23 @@ Screens:
             Y: =Parent.Height - 60
             Width: =Parent.Width - 48
             Height: =40
+      - btnAuswertung:
+          Control: Classic/Button
+          Properties:
+            Text: ="Auswertung"
+            AccessibleLabel: ="Auswertung öffnen"
+            Visible: =IstBuchhaltung || IstGenehmiger
+            OnSelect: =Navigate(scrAuswertung, ScreenTransition.Fade)
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            BorderThickness: =2
+            Size: =17
+            FontWeight: =FontWeight.Semibold
+            X: =24
+            Y: =622
+            Width: =Parent.Width - 48
+            Height: =60
       - lblUeberfaellig:
           Control: Label
           Properties:
@@ -195,6 +212,6 @@ Screens:
             Size: =14
             PaddingLeft: =12
             X: =24
-            Y: =622
+            Y: =698
             Width: =Parent.Width - 48
             Height: =64
