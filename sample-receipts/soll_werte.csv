@@ -1,0 +1,16 @@
+BelegID,Dateiname,Kategorie,Haendler,Belegdatum,Brutto,MwSt,Waehrung,Qualitaet,Hinweis
+SSN-01,01_restaurant_sauber.jpg,Bewirtung,Trattoria Lechblick,2026-11-12,57.20,9.13,EUR,clean,"sauber, Referenzfall"
+SSN-02,02_taxi_schief.jpg,Reisekosten,Taxi Wertach-Ruf,2026-11-03,23.40,1.53,EUR,skew,schief fotografiert
+SSN-03,03_bahn_klein.jpg,Reisekosten,Schwabenbahn Ticketservice,2026-10-21,23.10,1.51,EUR,small,kleine Schrift
+SSN-04,04_hotel_rechnung_a4.jpg,Reisekosten,Hotel Am Stadtgraben,2026-10-16,145.50,11.07,EUR,a4,"A4-Rechnung, zwei MwSt-Saetze"
+SSN-05,05_tankstelle_dunkel.jpg,Reisekosten,Tankhof Göggingen-Süd,2026-11-08,68.73,10.97,EUR,dark,dunkel
+SSN-06,06_parkhaus_dunkel_schief.jpg,Reisekosten,Parkhaus Zentrum-Nord,2026-11-19,8.00,1.28,EUR,dark_skew,"kleines Ticket, dunkel und schief"
+SSN-07,07_bueromaterial_zerknittert.jpg,Büromaterial,Papeterie Kohl & Söhne,2026-11-05,19.29,3.08,EUR,crumple,zerknittert
+SSN-08,08_software_abo_rechnung.jpg,Software und Abos,CloudNotes Software GmbH,2026-11-01,11.90,1.90,EUR,a4,digitale Rechnung
+SSN-09,09_cafe_sauber.jpg,Bewirtung,Café Kornblume,2026-11-20,10.00,1.60,EUR,clean,Datum zweistellig
+SSN-10,10_gasthof_lang.jpg,Bewirtung,Gasthof Muster-Lamm,2026-11-26,151.20,24.14,EUR,long,"langer Bon, Bewirtung 5 Personen"
+SSN-11,11_fortbildung_rechnung.jpg,Fortbildung,Akademie Datenfluss GmbH,2026-10-02,390.00,62.27,EUR,a4,"Fortbildung, A4"
+SSN-12,12_hotel_chf_schief.jpg,Reisekosten,Seehotel Musterbucht,2026-09-24,557.00,22.13,CHF,skew,"Fremdwaehrung CHF, ueber 500, ueber Hotel-Obergrenze"
+SSN-13,13_kiosk_alt_zerknittert.jpg,Sonstiges,Kiosk am Bahnhof,2026-08-10,4.20,0.42,EUR,crumple_dark,"aelter als 90 Tage, dunkel+zerknittert"
+SSN-14,14_taxi_doppelt.jpg,Reisekosten,Taxi Wertach-Ruf,2026-11-03,23.40,1.53,EUR,skew2,DOPPELBELEG zu SSN-02 (Test Doppelpruefung)
+SSN-15,15_bistro_trinkgeld_hand.jpg,Bewirtung,Bistro Lechkanal,2026-11-27,41.00,5.99,EUR,clean,handschriftliches Trinkgeld; Soll-Betrag inkl. Trinkgeld

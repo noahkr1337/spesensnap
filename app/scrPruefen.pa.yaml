@@ -1,0 +1,347 @@
+Screens:
+  scrPruefen:
+    Properties:
+      Fill: =cBg
+      OnVisible: |-
+        =UpdateContext({locBusy: false, locConfirm: false})
+    Children:
+      - recHeaderPruefen:
+          Control: Rectangle
+          Properties:
+            Fill: =cPrimary
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - icoZurueckPruefen:
+          Control: Classic/Icon
+          Variant: ChevronLeft
+          Properties:
+            Icon: =Icon.ChevronLeft
+            OnSelect: =Back()
+            AccessibleLabel: ="Zurück"
+            Color: =RGBA(255, 255, 255, 1)
+            X: =8
+            Y: =28
+            Width: =48
+            Height: =48
+      - lblTitelPruefen:
+          Control: Label
+          Properties:
+            Text: ="Prüfen und einreichen"
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =20
+            X: =64
+            Y: =32
+            Width: =Parent.Width - 88
+            Height: =40
+      - imgBelegPruefen:
+          Control: Image
+          Properties:
+            Image: =gblBeleg.'Beleg-Foto'
+            ImagePosition: =ImagePosition.Fit
+            AccessibleLabel: ="Foto des Belegs"
+            X: =24
+            Y: =108
+            Width: =Parent.Width - 48
+            Height: =170
+      - lblKiBanner:
+          Control: Label
+          Properties:
+            Text: |-
+              =If(gblBeleg.'KI-Status' = 'KI-Status (Spesenbelege)'.Erkannt, "Von der KI erkannt – bitte prüfen",
+                 gblBeleg.'KI-Status' = 'KI-Status (Spesenbelege)'.Fehlgeschlagen, "Konnte nicht gelesen werden – bitte manuell eingeben", "")
+            Visible: |-
+              =gblBeleg.'KI-Status' in ['KI-Status (Spesenbelege)'.Erkannt, 'KI-Status (Spesenbelege)'.Fehlgeschlagen]
+            Fill: =If(gblBeleg.'KI-Status' = 'KI-Status (Spesenbelege)'.Erkannt, RGBA(223, 246, 221, 1), RGBA(253, 231, 233, 1))
+            Size: =13
+            PaddingLeft: =12
+            Color: =cText
+            X: =24
+            Y: =284
+            Width: =Parent.Width - 48
+            Height: =36
+      - lblHaendler:
+          Control: Label
+          Properties:
+            Text: ="Händler *"
+            Size: =13
+            Color: =cMuted
+            X: =24
+            Y: =326
+            Width: =Parent.Width - 48
+            Height: =24
+      - txtHaendler:
+          Control: Classic/TextInput
+          Properties:
+            Default: =gblBeleg.Händler
+            HintText: ="z. B. Trattoria Lechblick"
+            AccessibleLabel: ="Händler"
+            Size: =15
+            X: =24
+            Y: =350
+            Width: =Parent.Width - 48
+            Height: =48
+      - lblDatum:
+          Control: Label
+          Properties:
+            Text: ="Belegdatum *"
+            Size: =13
+            Color: =cMuted
+            X: =24
+            Y: =404
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - dpDatum:
+          Control: Classic/DatePicker
+          Properties:
+            DefaultDate: =Coalesce(gblBeleg.Belegdatum, Today())
+            Format: =DateTimeFormat.ShortDate
+            AccessibleLabel: ="Belegdatum"
+            Size: =15
+            X: =24
+            Y: =428
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - lblBetrag:
+          Control: Label
+          Properties:
+            Text: ="Bruttobetrag (€) *"
+            Size: =13
+            Color: =cMuted
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =404
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - txtBetrag:
+          Control: Classic/TextInput
+          Properties:
+            Default: =If(IsBlank(gblBeleg.Bruttobetrag), "", Text(gblBeleg.Bruttobetrag, "0.00"))
+            HintText: ="12,50"
+            AccessibleLabel: ="Bruttobetrag in Euro"
+            Size: =15
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =428
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - lblKategorie:
+          Control: Label
+          Properties:
+            Text: ="Kategorie *"
+            Size: =13
+            Color: =cMuted
+            X: =24
+            Y: =482
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - ddKategorie:
+          Control: Classic/DropDown
+          Properties:
+            Items: |-
+              =ForAll(Sort(Filter(Spesenkategorien, Aktiv = true), Name), {Value: Name})
+            Default: =gblBeleg.Kategorie.Name
+            AccessibleLabel: ="Kategorie"
+            Size: =15
+            X: =24
+            Y: =506
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - lblMwSt:
+          Control: Label
+          Properties:
+            Text: ="MwSt (€)"
+            Size: =13
+            Color: =cMuted
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =482
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - txtMwSt:
+          Control: Classic/TextInput
+          Properties:
+            Default: =If(IsBlank(gblBeleg.'MwSt-Betrag'), "", Text(gblBeleg.'MwSt-Betrag', "0.00"))
+            HintText: ="optional"
+            AccessibleLabel: ="Mehrwertsteuer in Euro"
+            Size: =15
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =506
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - lblZahlungsart:
+          Control: Label
+          Properties:
+            Text: ="Zahlungsart"
+            Size: =13
+            Color: =cMuted
+            X: =24
+            Y: =560
+            Width: =Parent.Width - 48
+            Height: =24
+      - ddZahlungsart:
+          Control: Classic/DropDown
+          Properties:
+            Items: =Choices('Zahlungsart (Spesenbelege)')
+            AccessibleLabel: ="Zahlungsart"
+            Size: =15
+            X: =24
+            Y: =584
+            Width: =Parent.Width - 48
+            Height: =48
+      - lblAnlass:
+          Control: Label
+          Properties:
+            Text: ="Anlass"
+            Size: =13
+            Color: =cMuted
+            X: =24
+            Y: =638
+            Width: =Parent.Width - 48
+            Height: =24
+      - txtAnlass:
+          Control: Classic/TextInput
+          Properties:
+            Default: =gblBeleg.Anlass
+            HintText: ="z. B. Kundentermin Stuttgart"
+            Mode: =TextMode.MultiLine
+            AccessibleLabel: ="Anlass"
+            Size: =15
+            X: =24
+            Y: =662
+            Width: =Parent.Width - 48
+            Height: =84
+      - btnEinreichen:
+          Control: Classic/Button
+          Properties:
+            Text: ="Einreichen"
+            AccessibleLabel: ="Beleg zur Freigabe einreichen"
+            DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =cPrimary
+            Color: =RGBA(255, 255, 255, 1)
+            Size: =17
+            FontWeight: =FontWeight.Semibold
+            X: =24
+            Y: =Parent.Height - 168
+            Width: =Parent.Width - 48
+            Height: =64
+            OnSelect: |-
+              =If(
+                  IsBlank(txtHaendler.Text) || IsBlank(ddKategorie.Selected.Value)
+                      || !IsNumeric(txtBetrag.Text) || Value(txtBetrag.Text) <= 0
+                      || dpDatum.SelectedDate > Today(),
+                  Notify("Bitte Händler, Datum, Betrag (größer 0) und Kategorie korrekt ausfüllen.", NotificationType.Error),
+                  UpdateContext({locBusy: true});
+                  Patch(Spesenbelege, gblBeleg, {
+                      Händler: txtHaendler.Text,
+                      Belegdatum: dpDatum.SelectedDate,
+                      Bruttobetrag: Value(txtBetrag.Text),
+                      'MwSt-Betrag': If(IsNumeric(txtMwSt.Text), Value(txtMwSt.Text), Blank()),
+                      Kategorie: LookUp(Spesenkategorien, Name = ddKategorie.Selected.Value),
+                      Zahlungsart: ddZahlungsart.Selected.Value,
+                      Anlass: txtAnlass.Text,
+                      Belegstatus: 'Belegstatus (Spesenbelege)'.Eingereicht,
+                      'Eingereicht am': Now()
+                  });
+                  UpdateContext({locBusy: false});
+                  If(IsEmpty(Errors(Spesenbelege)),
+                      Notify("Beleg eingereicht.", NotificationType.Success);
+                      Navigate(scrStart, ScreenTransition.Fade),
+                      Notify("Einreichen fehlgeschlagen. Bitte erneut versuchen.", NotificationType.Error))
+              )
+      - btnEntwurf:
+          Control: Classic/Button
+          Properties:
+            Text: ="Als Entwurf speichern"
+            AccessibleLabel: ="Beleg als Entwurf speichern"
+            DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            BorderThickness: =2
+            Size: =15
+            X: =24
+            Y: =Parent.Height - 92
+            Width: =(Parent.Width - 60) / 2
+            Height: =56
+            OnSelect: |-
+              =Patch(Spesenbelege, gblBeleg, {
+                  Händler: txtHaendler.Text,
+                  Belegdatum: dpDatum.SelectedDate,
+                  Bruttobetrag: If(IsNumeric(txtBetrag.Text), Value(txtBetrag.Text), Blank()),
+                  'MwSt-Betrag': If(IsNumeric(txtMwSt.Text), Value(txtMwSt.Text), Blank()),
+                  Kategorie: LookUp(Spesenkategorien, Name = ddKategorie.Selected.Value),
+                  Zahlungsart: ddZahlungsart.Selected.Value,
+                  Anlass: txtAnlass.Text
+              });
+              If(IsEmpty(Errors(Spesenbelege)),
+                  Notify("Entwurf gespeichert.", NotificationType.Success);
+                  Navigate(scrStart, ScreenTransition.Fade),
+                  Notify("Speichern fehlgeschlagen.", NotificationType.Error))
+      - btnVerwerfen:
+          Control: Classic/Button
+          Properties:
+            Text: ="Verwerfen"
+            AccessibleLabel: ="Beleg verwerfen"
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cDanger
+            BorderColor: =cDanger
+            BorderThickness: =2
+            Size: =15
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =Parent.Height - 92
+            Width: =(Parent.Width - 60) / 2
+            Height: =56
+            OnSelect: |-
+              =UpdateContext({locConfirm: true})
+      - recConfirmBg:
+          Control: Rectangle
+          Properties:
+            Visible: =locConfirm
+            Fill: =RGBA(0, 0, 0, 0.45)
+            Width: =Parent.Width
+            Height: =Parent.Height
+            X: =0
+            Y: =0
+      - lblConfirm:
+          Control: Label
+          Properties:
+            Visible: =locConfirm
+            Text: ="Beleg wirklich verwerfen? Das Foto und alle Angaben werden gelöscht."
+            Align: =Align.Center
+            Fill: =RGBA(255, 255, 255, 1)
+            Size: =16
+            Color: =cText
+            X: =40
+            Y: =Parent.Height / 2 - 110
+            Width: =Parent.Width - 80
+            Height: =120
+      - btnConfirmJa:
+          Control: Classic/Button
+          Properties:
+            Visible: =locConfirm
+            Text: ="Ja, verwerfen"
+            Fill: =cDanger
+            Color: =RGBA(255, 255, 255, 1)
+            X: =40
+            Y: =Parent.Height / 2 + 20
+            Width: =(Parent.Width - 92) / 2
+            Height: =56
+            OnSelect: |-
+              =Remove(Spesenbelege, gblBeleg);
+              UpdateContext({locConfirm: false});
+              Navigate(scrStart, ScreenTransition.Fade)
+      - btnConfirmNein:
+          Control: Classic/Button
+          Properties:
+            Visible: =locConfirm
+            Text: ="Abbrechen"
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cText
+            BorderColor: =cMuted
+            BorderThickness: =1
+            X: =52 + (Parent.Width - 92) / 2
+            Y: =Parent.Height / 2 + 20
+            Width: =(Parent.Width - 92) / 2
+            Height: =56
+            OnSelect: |-
+              =UpdateContext({locConfirm: false})

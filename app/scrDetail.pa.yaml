@@ -1,0 +1,131 @@
+Screens:
+  scrDetail:
+    Properties:
+      Fill: =cBg
+      OnVisible: =Set(gblBeleg, LookUp(Spesenbelege, Spesenbeleg = gblBeleg.Spesenbeleg))
+    Children:
+      - recHeaderDetail:
+          Control: Rectangle
+          Properties:
+            Fill: =cPrimary
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - icoZurueckDetail:
+          Control: Classic/Icon
+          Variant: ChevronLeft
+          Properties:
+            Icon: =Icon.ChevronLeft
+            OnSelect: =Back()
+            AccessibleLabel: ="Zurück"
+            Color: =RGBA(255, 255, 255, 1)
+            X: =8
+            Y: =28
+            Width: =48
+            Height: =48
+      - lblTitelDetail:
+          Control: Label
+          Properties:
+            Text: =gblBeleg.Belegnummer
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =20
+            X: =64
+            Y: =32
+            Width: =Parent.Width - 220
+            Height: =40
+      - lblDetailStatus:
+          Control: Label
+          Properties:
+            Text: =Text(gblBeleg.Belegstatus)
+            Align: =Align.Center
+            Size: =13
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: |-
+              =Switch(gblBeleg.Belegstatus,
+                  'Belegstatus (Spesenbelege)'.Genehmigt, cSuccess,
+                  'Belegstatus (Spesenbelege)'.Ausgezahlt, cSuccess,
+                  'Belegstatus (Spesenbelege)'.Abgelehnt, cDanger,
+                  'Belegstatus (Spesenbelege)'.Eingereicht, cWarn,
+                  cMuted)
+            X: =Parent.Width - 148
+            Y: =36
+            Width: =124
+            Height: =32
+      - imgDetail:
+          Control: Image
+          Properties:
+            Image: =gblBeleg.'Beleg-Foto'
+            ImagePosition: =ImagePosition.Fit
+            AccessibleLabel: ="Foto des Belegs"
+            X: =24
+            Y: =108
+            Width: =Parent.Width - 48
+            Height: =300
+      - lblDetailFelder:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Händler: " & gblBeleg.Händler & Char(10) &
+              "Datum: " & Text(gblBeleg.Belegdatum, "dd.mm.yyyy") & Char(10) &
+              "Betrag: " & Text(gblBeleg.Bruttobetrag, "#,##0.00") & " €" &
+                  If(IsBlank(gblBeleg.'MwSt-Betrag'), "", " (MwSt " & Text(gblBeleg.'MwSt-Betrag', "#,##0.00") & " €)") & Char(10) &
+              "Kategorie: " & gblBeleg.Kategorie.Name & Char(10) &
+              "Zahlungsart: " & Text(gblBeleg.Zahlungsart) & Char(10) &
+              "Anlass: " & gblBeleg.Anlass
+            VerticalAlign: =VerticalAlign.Top
+            Size: =15
+            Color: =cText
+            Fill: =RGBA(255, 255, 255, 1)
+            PaddingLeft: =16
+            PaddingTop: =12
+            X: =24
+            Y: =420
+            Width: =Parent.Width - 48
+            Height: =210
+      - lblDetailVerlauf:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Eingereicht: " & If(IsBlank(gblBeleg.'Eingereicht am'), "–", Text(gblBeleg.'Eingereicht am', "dd.mm.yyyy hh:mm")) & Char(10) &
+              "Entschieden: " & If(IsBlank(gblBeleg.'Entschieden am'), "–", Text(gblBeleg.'Entschieden am', "dd.mm.yyyy hh:mm") & " von " & gblBeleg.'Entschieden von')
+            VerticalAlign: =VerticalAlign.Top
+            Size: =13
+            Color: =cMuted
+            X: =24
+            Y: =640
+            Width: =Parent.Width - 48
+            Height: =60
+      - lblDetailKommentar:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Kommentar des Genehmigers: " & gblBeleg.'Kommentar Genehmiger'
+            Visible: =!IsBlank(gblBeleg.'Kommentar Genehmiger')
+            VerticalAlign: =VerticalAlign.Top
+            Size: =14
+            Color: =cText
+            Fill: =RGBA(253, 231, 233, 1)
+            PaddingLeft: =16
+            PaddingTop: =10
+            X: =24
+            Y: =708
+            Width: =Parent.Width - 48
+            Height: =96
+      - btnBearbeiten:
+          Control: Classic/Button
+          Properties:
+            Text: =If(gblBeleg.Belegstatus = 'Belegstatus (Spesenbelege)'.Abgelehnt, "Überarbeiten und erneut einreichen", "Bearbeiten")
+            AccessibleLabel: =Self.Text
+            Visible: =gblBeleg.Belegstatus in ['Belegstatus (Spesenbelege)'.Entwurf, 'Belegstatus (Spesenbelege)'.Abgelehnt]
+            OnSelect: =Navigate(scrPruefen, ScreenTransition.Fade)
+            Fill: =cPrimary
+            Color: =RGBA(255, 255, 255, 1)
+            Size: =16
+            FontWeight: =FontWeight.Semibold
+            X: =24
+            Y: =Parent.Height - 96
+            Width: =Parent.Width - 48
+            Height: =64

@@ -1,0 +1,5 @@
+# lokale Artefakte
+*.zip
+.env
+*.local.json
+__pycache__/

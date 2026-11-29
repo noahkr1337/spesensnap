@@ -1,0 +1,45 @@
+# Projekt-Log SpesenSnap
+
+Format: Datum · was gebaut · Problem · Lösung · Screenshot
+
+| Datum | Was | Problem | Lösung | Screenshot |
+| --- | --- | --- | --- | --- |
+| 28.11.2026 | Developer Plan aktiviert (Uni-Konto, Universität Augsburg) | Einrichtung dreimal durchlaufen, drei gleichnamige Developer-Umgebungen | Eine Umgebung als Arbeitsumgebung festgelegt (siehe 29.11.) | – |
+| 29.11.2026 | Lizenzlage geklärt | Unklar, ob Copilot Studio veröffentlichen kann | Uni-Lizenz = Office A3 + Copilot Chat (Basic): keine M365-Copilot-/Copilot-Studio-Lizenz → Agent wird gebaut und im Testbereich vorgeführt (Plan A) | – |
+| 29.11.2026 | Umgebung in „SpesenSnap Dev“ umbenannt | – | Typ Entwickler, nicht verwaltet, Dataverse ja, Region Europa, URL <deine-org>.crm4.dynamics.com | – |
+| 29.11.2026 | 15 fiktive Testbelege + Soll-Werte erstellt | – | sample-receipts/ und Tabelle „Testbelege – Soll-Werte und KI-Messung“ | – |
+| 29.11.2026 | Repo-Struktur, Konzept, Architekturbild | – | docs/konzept.md, docs/architektur.png | – |
+| 29.11.2026 | Phase 2: Herausgeber „Noah Kranich“ (Präfix ssn, Optionswert-Präfix 10000), Lösung „SpesenSnap“ 1.0.0.0, Tabellen ssn_spesenbeleg (18 Spalten + Lookup), ssn_kategorie, ssn_rollenzuordnung | Standardtabelle „Kategorien“ (categories) existiert schon → Namenskollision in App und Flows | Anzeigename unserer Tabelle: „Spesenkategorie / Spesenkategorien“ (logisch weiter ssn_kategorie) | – |
+| 29.11.2026 | Testdaten: 6 Kategorien, Rolleneintrag (Admin, Genehmiger = selbst), 5 Belege SP-01000 bis SP-01004 in allen Status | Autonummer startet bei 01000 | unkritisch | – |
+| 29.11.2026 | Smoke-Test (0.3): Sofort-Flow mit Dataverse „Listenzeilen“ + „Starten und auf Genehmigung warten“ | Lizenzanzeige zeigt nur „Power Automate Free“ | Lauf trotzdem erfolgreich, kein Premium-Hinweis → Developer Plan deckt Dataverse ab. Test-Flow gelöscht | – |
+| 29.11.2026 | Genehmigung entschieden | Login in Teams und Outlook mit Uni-Konto nicht möglich | Genehmigung im Power-Automate-Genehmigungscenter entschieden (funktioniert). Für Phase 4 Benachrichtigungen ohne Outlook/Teams planen | – |
+| 29.11.2026 | AI Builder | – | KI-Hub erreichbar, Modell „Receipt Scanning Model“ in der Umgebung vorhanden; Guthaben erst beim ersten Lauf (Phase 5) prüfbar | – |
+| 29.11.2026 | Copilot Studio | In SpesenSnap Dev blieb die Seite zweimal leer | In der Standardumgebung öffnet es (neue Oberfläche); vor Phase 7b erneut prüfen | – |
+
+## Offene Punkte
+
+- [x] Smoke-Test (Phase 0.3)
+- [ ] Canvas-App auf Dataverse erstmals starten (Phase 3) – letzter offener Lizenz-Check
+- [ ] Benachrichtigungen ohne Teams/Outlook klären (Phase 4)
+- [ ] Copilot Studio in SpesenSnap Dev erneut öffnen
+- [ ] Zwei doppelte Developer-Umgebungen löschen (leer, vom 28.11.) – noch nicht freigegeben
+- [ ] GitHub-Repository `spesensnap` anlegen und dieses Gerüst hochladen
+
+## 29.11.2026 – Phase 3: App-Code
+- Sieben Screens als pa.yaml (Schema v3.0) geschrieben und gegen das Microsoft-Schema validiert: 89 Steuerelemente, 0 Fehler.
+- App.Formulas (Farben, Rolle, IstGenehmiger, IstBuchhaltung) separat, weil App-Code nicht einfügbar ist.
+- Bekannte Handarbeit: „Bild hinzufügen“ auf scrErfassen, App.Formulas, StartScreen.
+- Lehre: Formeln mit „: “ im Text müssen in YAML als Block (`|-`) stehen.
+
+## 29.11.2026 – Phase 3: App automatisch angelegt
+- Canvas-App „SpesenSnap“ in der Lösung SpesenSnap angelegt; Datenquellen: Spesenbelege, Spesenkategorien, Rollenzuordnungen.
+- Einfügen per Zwischenablage ging im Browser-Fenster nicht. Stattdessen: je ein Muster-Steuerelement in Studio, Export der Lösung, Steuerelemente der 7 Screens per Generator im msapp-Format (Controls/*.json) erzeugt, Lösung per Dataverse-API importiert.
+- Probleme und Lösungen:
+  - Studio liest Src/*.pa.yaml nicht → Controls-JSON erzeugen.
+  - Spalte „Status“ kollidiert mit statecode → Anzeigename „Belegstatus“.
+  - Lösungsimport überschrieb die Umbenennung → nach Umbenennen neu exportieren.
+  - Kategorie-Dropdown liefert Name statt Value → ForAll(…, {Value: Name}).
+  - Navigate in OnVisible ist nicht erlaubt → Hinweis per Notify.
+  - Rechtecke ohne X/Y → explizit 0.
+- Ergebnis: App-Prüfung 0 Formelfehler; Vorschau zeigt Start (Kennzahlen 1/1/1) und Meine Belege (5 Testbelege mit Status-Chips).
+- Offen: neueste Version (10) veröffentlichen, dann Handytest inkl. Kamera.

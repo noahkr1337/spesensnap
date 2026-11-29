@@ -1,0 +1,158 @@
+Screens:
+  scrBuchhaltung:
+    Properties:
+      Fill: =cBg
+      OnVisible: =If(!IstBuchhaltung, Notify("Diese Seite ist nur für die Buchhaltung.", NotificationType.Warning))
+    Children:
+      - recHeaderBuch:
+          Control: Rectangle
+          Properties:
+            Fill: =cPrimary
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - icoZurueckBuch:
+          Control: Classic/Icon
+          Variant: ChevronLeft
+          Properties:
+            Icon: =Icon.ChevronLeft
+            OnSelect: =Navigate(scrStart, ScreenTransition.Fade)
+            AccessibleLabel: ="Zurück zur Startseite"
+            Color: =RGBA(255, 255, 255, 1)
+            X: =8
+            Y: =28
+            Width: =48
+            Height: =48
+      - lblTitelBuch:
+          Control: Label
+          Properties:
+            Text: ="Buchhaltung"
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =20
+            X: =64
+            Y: =32
+            Width: =Parent.Width - 88
+            Height: =40
+      - lblVon:
+          Control: Label
+          Properties:
+            Text: ="Von"
+            Size: =13
+            Color: =cMuted
+            X: =24
+            Y: =108
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - dpVon:
+          Control: Classic/DatePicker
+          Properties:
+            DefaultDate: =Date(Year(Today()), Month(Today()), 1)
+            Format: =DateTimeFormat.ShortDate
+            AccessibleLabel: ="Zeitraum von"
+            Size: =15
+            X: =24
+            Y: =132
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - lblBis:
+          Control: Label
+          Properties:
+            Text: ="Bis"
+            Size: =13
+            Color: =cMuted
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =108
+            Width: =(Parent.Width - 60) / 2
+            Height: =24
+      - dpBis:
+          Control: Classic/DatePicker
+          Properties:
+            DefaultDate: =Today()
+            Format: =DateTimeFormat.ShortDate
+            AccessibleLabel: ="Zeitraum bis"
+            Size: =15
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =132
+            Width: =(Parent.Width - 60) / 2
+            Height: =48
+      - lblSumme:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Genehmigt im Zeitraum: " & CountRows(galBuch.AllItems) & " Belege · " &
+              Text(Sum(galBuch.AllItems, Bruttobetrag), "#,##0.00") & " €"
+            FontWeight: =FontWeight.Semibold
+            Size: =15
+            Color: =cText
+            X: =24
+            Y: =192
+            Width: =Parent.Width - 48
+            Height: =36
+      - galBuch:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            Items: |-
+              =Sort(
+                  Filter(Spesenbelege,
+                      Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt,
+                      Belegdatum >= dpVon.SelectedDate,
+                      Belegdatum <= dpBis.SelectedDate),
+                  Belegdatum, SortOrder.Ascending)
+            OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
+            TemplateSize: =96
+            TemplatePadding: =0
+            X: =0
+            Y: =236
+            Width: =Parent.Width
+            Height: =Parent.Height - 236
+          Children:
+            - lblBuHaendler:
+                Control: Label
+                Properties:
+                  Text: =ThisItem.Händler & " · " & Text(ThisItem.Bruttobetrag, "#,##0.00") & " €"
+                  FontWeight: =FontWeight.Semibold
+                  Size: =16
+                  Color: =cText
+                  X: =24
+                  Y: =12
+                  Width: =Parent.TemplateWidth - 200
+                  Height: =32
+                  OnSelect: =Select(Parent)
+            - lblBuInfo:
+                Control: Label
+                Properties:
+                  Text: =Text(ThisItem.Belegdatum, "dd.mm.yyyy") & " · " & ThisItem.Kategorie.Name & " · " & ThisItem.'Antragsteller (E-Mail)'
+                  Size: =13
+                  Color: =cMuted
+                  X: =24
+                  Y: =50
+                  Width: =Parent.TemplateWidth - 200
+                  Height: =28
+                  OnSelect: =Select(Parent)
+            - btnAusgezahlt:
+                Control: Classic/Button
+                Properties:
+                  Text: ="Ausgezahlt"
+                  AccessibleLabel: ="Beleg " & ThisItem.Belegnummer & " als ausgezahlt markieren"
+                  OnSelect: |-
+                    =Patch(Spesenbelege, ThisItem, {Belegstatus: 'Belegstatus (Spesenbelege)'.Ausgezahlt});
+                    Notify(ThisItem.Belegnummer & " als ausgezahlt markiert.", NotificationType.Success)
+                  Fill: =cSuccess
+                  Color: =RGBA(255, 255, 255, 1)
+                  Size: =13
+                  X: =Parent.TemplateWidth - 160
+                  Y: =24
+                  Width: =136
+                  Height: =48
+            - recBuTrenner:
+                Control: Rectangle
+                Properties:
+                  Fill: =RGBA(225, 223, 221, 1)
+                  Height: =1
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+                  OnSelect: =Select(Parent)
+                  X: =0

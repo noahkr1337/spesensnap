@@ -1,0 +1,155 @@
+Screens:
+  scrMeineBelege:
+    Properties:
+      Fill: =cBg
+    Children:
+      - recHeaderMeine:
+          Control: Rectangle
+          Properties:
+            Fill: =cPrimary
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - icoZurueckMeine:
+          Control: Classic/Icon
+          Variant: ChevronLeft
+          Properties:
+            Icon: =Icon.ChevronLeft
+            OnSelect: =Navigate(scrStart, ScreenTransition.Fade)
+            AccessibleLabel: ="Zurück zur Startseite"
+            Color: =RGBA(255, 255, 255, 1)
+            X: =8
+            Y: =28
+            Width: =48
+            Height: =48
+      - lblTitelMeine:
+          Control: Label
+          Properties:
+            Text: ="Meine Belege"
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =20
+            X: =64
+            Y: =32
+            Width: =Parent.Width - 88
+            Height: =40
+      - txtSuche:
+          Control: Classic/TextInput
+          Properties:
+            Default: =""
+            HintText: ="Händler suchen …"
+            AccessibleLabel: ="Nach Händler suchen"
+            Size: =15
+            X: =24
+            Y: =112
+            Width: =(Parent.Width - 60) * 0.55
+            Height: =48
+      - ddStatusFilter:
+          Control: Classic/DropDown
+          Properties:
+            Items: =Choices('Belegstatus (Spesenbelege)')
+            AllowEmptySelection: =true
+            Default: =""
+            AccessibleLabel: ="Nach Status filtern"
+            Size: =15
+            X: =36 + (Parent.Width - 60) * 0.55
+            Y: =112
+            Width: =(Parent.Width - 60) * 0.45
+            Height: =48
+      - galBelege:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            Items: |-
+              =Sort(
+                  Filter(Spesenbelege,
+                      'Antragsteller (E-Mail)' = User().Email,
+                      StartsWith(Händler, txtSuche.Text),
+                      IsBlank(ddStatusFilter.Selected.Value) || Belegstatus = ddStatusFilter.Selected.Value),
+                  'Erstellt am', SortOrder.Descending)
+            OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
+            TemplateSize: =96
+            TemplatePadding: =0
+            X: =0
+            Y: =176
+            Width: =Parent.Width
+            Height: =Parent.Height - 176
+          Children:
+            - lblGalHaendler:
+                Control: Label
+                Properties:
+                  Text: =Coalesce(ThisItem.Händler, "(ohne Händler)")
+                  FontWeight: =FontWeight.Semibold
+                  Size: =16
+                  Color: =cText
+                  X: =24
+                  Y: =12
+                  Width: =Parent.TemplateWidth - 200
+                  Height: =32
+                  OnSelect: =Select(Parent)
+            - lblGalInfo:
+                Control: Label
+                Properties:
+                  Text: =Text(ThisItem.Belegdatum, "dd.mm.yyyy") & " · " & ThisItem.Belegnummer
+                  Size: =13
+                  Color: =cMuted
+                  X: =24
+                  Y: =48
+                  Width: =Parent.TemplateWidth - 200
+                  Height: =28
+                  OnSelect: =Select(Parent)
+            - lblGalBetrag:
+                Control: Label
+                Properties:
+                  Text: =Text(ThisItem.Bruttobetrag, "#,##0.00") & " €"
+                  Align: =Align.Right
+                  FontWeight: =FontWeight.Semibold
+                  Size: =16
+                  Color: =cText
+                  X: =Parent.TemplateWidth - 176
+                  Y: =12
+                  Width: =152
+                  Height: =32
+                  OnSelect: =Select(Parent)
+            - lblGalStatus:
+                Control: Label
+                Properties:
+                  Text: =Text(ThisItem.Belegstatus)
+                  Align: =Align.Center
+                  Size: =12
+                  FontWeight: =FontWeight.Semibold
+                  Color: =RGBA(255, 255, 255, 1)
+                  Fill: |-
+                    =Switch(ThisItem.Belegstatus,
+                        'Belegstatus (Spesenbelege)'.Genehmigt, cSuccess,
+                        'Belegstatus (Spesenbelege)'.Ausgezahlt, cSuccess,
+                        'Belegstatus (Spesenbelege)'.Abgelehnt, cDanger,
+                        'Belegstatus (Spesenbelege)'.Eingereicht, cWarn,
+                        cMuted)
+                  X: =Parent.TemplateWidth - 136
+                  Y: =52
+                  Width: =112
+                  Height: =28
+                  OnSelect: =Select(Parent)
+            - recGalTrenner:
+                Control: Rectangle
+                Properties:
+                  Fill: =RGBA(225, 223, 221, 1)
+                  Height: =1
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+                  OnSelect: =Select(Parent)
+                  X: =0
+      - lblLeerMeine:
+          Control: Label
+          Properties:
+            Text: ="Noch keine Belege – fotografiere den ersten!"
+            Visible: =IsEmpty(galBelege.AllItems)
+            Align: =Align.Center
+            Size: =15
+            Color: =cMuted
+            X: =24
+            Y: =260
+            Width: =Parent.Width - 48
+            Height: =60

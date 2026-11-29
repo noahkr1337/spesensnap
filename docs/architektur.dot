@@ -1,0 +1,40 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, label="SpesenSnap – Architektur", labelloc=t, pad=0.4, nodesep=0.5, ranksep=0.6, bgcolor=white];
+  node  [shape=box, style="rounded,filled", fillcolor="#f3f6fa", color="#4a6a8a", fontname="DejaVu Sans", fontsize=13, margin="0.25,0.12"];
+  edge  [color="#4a6a8a", fontname="DejaVu Sans", fontsize=11, fontcolor="#333333"];
+
+  {rank=same; user; appr; acc;}
+  user  [label="Mitarbeiter\n(Handy)", shape=oval, fillcolor="#ffffff"];
+  appr  [label="Genehmiger", shape=oval, fillcolor="#ffffff"];
+  acc   [label="Buchhaltung", shape=oval, fillcolor="#ffffff"];
+
+  app   [label="Canvas-App SpesenSnap\nFoto · Prüfen · Meine Belege\nFreigaben · Buchhaltung · Auswertung", fillcolor="#e3eefb", color="#1f5fa8", penwidth=2];
+  dv    [label="Dataverse\nSpesenbeleg · Kategorie\nRollenzuordnung", shape=cylinder, fillcolor="#eef7ee", color="#2e7d32"];
+  fa    [label="Flow „Beleg analysieren“\n(Power Apps V2)"];
+  ai    [label="AI Builder\nBelegerkennung\n(Fallback: Handeingabe)", fillcolor="#fff6e5", color="#b26a00"];
+  ff    [label="Flow „Freigabe starten“\n(Dataverse-Trigger, Status = Eingereicht)"];
+  apv   [label="Genehmigungen\nTeams / Outlook"];
+  fr    [label="Flow „Erinnerung“\n(täglich 08:00)"];
+  fe    [label="Flow „Export CSV“"];
+  agent [label="Copilot-Studio-Agent\nSpesenSnap-Assistent\n(4 Agent-Flows + Richtlinie)", fillcolor="#f3ecfa", color="#6a3fa0"];
+  dash  [label="Dashboard\n(App-Screen / Power BI)"];
+
+  user -> app [label="Beleg fotografieren"];
+  app -> dv  [label="Entwurf / Einreichen"];
+  app -> fa  [label=".Run(BelegID)"];
+  fa -> ai;
+  fa -> dv   [label="erkannte Werte"];
+  dv -> ff   [label="Status geändert"];
+  ff -> apv;
+  apv -> appr;
+  ff -> dv   [label="Entscheidung"];
+  ff -> user [label="Mail / Teams", style=dashed];
+  fr -> appr [label="Erinnerung", style=dashed];
+  dv -> fr;
+  acc -> app;
+  app -> fe [label="Zeitraum"];
+  fe -> acc [label="CSV per Mail", style=dashed];
+  dv -> dash;
+  user -> agent [label="Fragen im Chat", style=dotted];
+  agent -> dv [label="FetchXML / OData", style=dotted];
+}

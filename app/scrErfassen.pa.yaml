@@ -1,0 +1,88 @@
+# Nach dem Einfügen: Einfügen → Medien → „Bild hinzufügen“ (Add picture) auf diesen Screen ziehen.
+# Studio legt dabei UploadedImage1 und AddMediaButton1 an. Position: X 24, Y 180, Breite Parent.Width - 48, Höhe 520.
+Screens:
+  scrErfassen:
+    Properties:
+      Fill: =cBg
+      OnVisible: |-
+        =UpdateContext({locBusy: false})
+    Children:
+      - recHeaderErfassen:
+          Control: Rectangle
+          Properties:
+            Fill: =cPrimary
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - icoZurueckErfassen:
+          Control: Classic/Icon
+          Variant: ChevronLeft
+          Properties:
+            Icon: =Icon.ChevronLeft
+            OnSelect: =Back()
+            AccessibleLabel: ="Zurück"
+            Color: =RGBA(255, 255, 255, 1)
+            X: =8
+            Y: =28
+            Width: =48
+            Height: =48
+      - lblTitelErfassen:
+          Control: Label
+          Properties:
+            Text: ="Beleg erfassen"
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =20
+            X: =64
+            Y: =32
+            Width: =Parent.Width - 88
+            Height: =40
+      - lblFotoHinweis:
+          Control: Label
+          Properties:
+            Text: ="Beleg flach, hell und vollständig fotografieren."
+            Size: =15
+            Color: =cMuted
+            X: =24
+            Y: =116
+            Width: =Parent.Width - 48
+            Height: =48
+      - btnWeiter:
+          Control: Classic/Button
+          Properties:
+            Text: ="Weiter"
+            AccessibleLabel: ="Beleg als Entwurf speichern und weiter zur Prüfung"
+            Visible: =!IsBlank(AddMediaButton1.Media)
+            DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =cPrimary
+            Color: =RGBA(255, 255, 255, 1)
+            Size: =18
+            FontWeight: =FontWeight.Semibold
+            X: =24
+            Y: =Parent.Height - 120
+            Width: =Parent.Width - 48
+            Height: =72
+            OnSelect: |-
+              =UpdateContext({locBusy: true});
+              Set(gblBeleg, Patch(Spesenbelege, Defaults(Spesenbelege), {
+                  'Beleg-Foto': UploadedImage1.Image,
+                  'Antragsteller (E-Mail)': User().Email,
+                  Belegstatus: 'Belegstatus (Spesenbelege)'.Entwurf
+              }));
+              UpdateContext({locBusy: false});
+              If(IsEmpty(Errors(Spesenbelege)),
+                  Navigate(scrPruefen, ScreenTransition.Fade),
+                  Notify("Speichern fehlgeschlagen. Bitte erneut versuchen.", NotificationType.Error))
+      - lblBusyErfassen:
+          Control: Label
+          Properties:
+            Text: ="Wird gespeichert …"
+            Visible: =locBusy
+            Align: =Align.Center
+            Color: =cMuted
+            Size: =14
+            X: =24
+            Y: =Parent.Height - 160
+            Width: =Parent.Width - 48
+            Height: =32

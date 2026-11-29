@@ -1,0 +1,184 @@
+Screens:
+  scrStart:
+    Properties:
+      Fill: =cBg
+    Children:
+      - recHeaderStart:
+          Control: Rectangle
+          Properties:
+            Fill: =cPrimary
+            Height: =140
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - lblAppNameStart:
+          Control: Label
+          Properties:
+            Text: ="SpesenSnap"
+            Color: =RGBA(255, 255, 255, 0.85)
+            Size: =14
+            X: =24
+            Y: =28
+            Width: =Parent.Width - 48
+            Height: =30
+      - lblHallo:
+          Control: Label
+          Properties:
+            Text: ="Hallo " & First(Split(User().FullName, " ")).Value
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =24
+            X: =24
+            Y: =62
+            Width: =Parent.Width - 48
+            Height: =50
+      - lblKpiEntwurfWert:
+          Control: Label
+          Properties:
+            Text: |-
+              =CountRows(Filter(Spesenbelege, 'Antragsteller (E-Mail)' = User().Email, Belegstatus = 'Belegstatus (Spesenbelege)'.Entwurf))
+            Align: =Align.Center
+            Fill: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =28
+            Color: =cText
+            X: =24
+            Y: =164
+            Width: =(Parent.Width - 72) / 3
+            Height: =70
+      - lblKpiEntwurfText:
+          Control: Label
+          Properties:
+            Text: ="Entwürfe"
+            Align: =Align.Center
+            Fill: =RGBA(255, 255, 255, 1)
+            Size: =14
+            Color: =cMuted
+            X: =24
+            Y: =234
+            Width: =(Parent.Width - 72) / 3
+            Height: =36
+      - lblKpiEingereichtWert:
+          Control: Label
+          Properties:
+            Text: |-
+              =CountRows(Filter(Spesenbelege, 'Antragsteller (E-Mail)' = User().Email, Belegstatus = 'Belegstatus (Spesenbelege)'.Eingereicht))
+            Align: =Align.Center
+            Fill: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =28
+            Color: =cWarn
+            X: =36 + (Parent.Width - 72) / 3
+            Y: =164
+            Width: =(Parent.Width - 72) / 3
+            Height: =70
+      - lblKpiEingereichtText:
+          Control: Label
+          Properties:
+            Text: ="Eingereicht"
+            Align: =Align.Center
+            Fill: =RGBA(255, 255, 255, 1)
+            Size: =14
+            Color: =cMuted
+            X: =36 + (Parent.Width - 72) / 3
+            Y: =234
+            Width: =(Parent.Width - 72) / 3
+            Height: =36
+      - lblKpiGenehmigtWert:
+          Control: Label
+          Properties:
+            Text: |-
+              =CountRows(Filter(Spesenbelege, 'Antragsteller (E-Mail)' = User().Email, Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt, Belegdatum >= Date(Year(Today()), Month(Today()), 1)))
+            Align: =Align.Center
+            Fill: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =28
+            Color: =cSuccess
+            X: =48 + 2 * (Parent.Width - 72) / 3
+            Y: =164
+            Width: =(Parent.Width - 72) / 3
+            Height: =70
+      - lblKpiGenehmigtText:
+          Control: Label
+          Properties:
+            Text: ="Genehmigt (Monat)"
+            Align: =Align.Center
+            Fill: =RGBA(255, 255, 255, 1)
+            Size: =14
+            Color: =cMuted
+            X: =48 + 2 * (Parent.Width - 72) / 3
+            Y: =234
+            Width: =(Parent.Width - 72) / 3
+            Height: =36
+      - btnErfassen:
+          Control: Classic/Button
+          Properties:
+            Text: ="+  Beleg erfassen"
+            OnSelect: =Navigate(scrErfassen, ScreenTransition.Fade)
+            AccessibleLabel: ="Neuen Beleg fotografieren und erfassen"
+            Fill: =cPrimary
+            Color: =RGBA(255, 255, 255, 1)
+            Size: =18
+            FontWeight: =FontWeight.Semibold
+            X: =24
+            Y: =302
+            Width: =Parent.Width - 48
+            Height: =72
+      - btnMeineBelege:
+          Control: Classic/Button
+          Properties:
+            Text: ="Meine Belege"
+            OnSelect: =Navigate(scrMeineBelege, ScreenTransition.Fade)
+            AccessibleLabel: ="Meine Belege anzeigen"
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            BorderThickness: =2
+            Size: =16
+            X: =24
+            Y: =394
+            Width: =Parent.Width - 48
+            Height: =60
+      - btnFreigaben:
+          Control: Classic/Button
+          Properties:
+            Text: ="Freigaben"
+            OnSelect: =Navigate(scrFreigaben, ScreenTransition.Fade)
+            AccessibleLabel: ="Offene Freigaben anzeigen"
+            Visible: =IstGenehmiger
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            BorderThickness: =2
+            Size: =16
+            X: =24
+            Y: =470
+            Width: =Parent.Width - 48
+            Height: =60
+      - btnBuchhaltung:
+          Control: Classic/Button
+          Properties:
+            Text: ="Buchhaltung"
+            OnSelect: =Navigate(scrBuchhaltung, ScreenTransition.Fade)
+            AccessibleLabel: ="Genehmigte Belege für die Buchhaltung anzeigen"
+            Visible: =IstBuchhaltung
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            BorderThickness: =2
+            Size: =16
+            X: =24
+            Y: =546
+            Width: =Parent.Width - 48
+            Height: =60
+      - lblRolle:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Angemeldet als " & User().Email & " · Rolle: " & MeineRolle
+            Size: =12
+            Color: =cMuted
+            X: =24
+            Y: =Parent.Height - 60
+            Width: =Parent.Width - 48
+            Height: =40
