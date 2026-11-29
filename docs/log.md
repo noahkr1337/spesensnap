@@ -78,3 +78,11 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - Problem: „Teilung durch null“ beim ersten Laden (Balkenbreite, solange die Collection leer ist) → Nenner mit `Max(1, …)` abgesichert.
 - Problem: Ablehnungsquote zeigte 0 % statt 25 %, weil `Text(…, "0%")` nicht mit 100 multipliziert → `Text(Round(100 * ab / ent, 0)) & " %"`.
 - Power BI (7.2) bewusst weggelassen: bräuchte Power BI Desktop lokal; im README als Ausbaustufe genannt.
+
+## 30.11.2026 – Phase 7b gestartet: Copilot-Studio-Agent
+- Copilot Studio öffnet jetzt in „SpesenSnap Dev“ (neue Oberfläche, Reiter Erstellen · Vorschau · Auswerten · Bereitstellen · Überwachen; Hinweis „verwendet Copilot-Guthaben“).
+- Agent „SpesenSnap-Assistent“ angelegt: Sprache Deutsch, Lösung SpesenSnap, Schemaname ssn_spesensnapAssistent. Vorlage „dialogfähiger Agent“ (in der Oberfläche als Customer-Assist-Agent bezeichnet).
+- Beschreibung und Anweisungen (Rolle, Grenzen, Antwortformat) eingetragen; Werkzeug-Abschnitt folgt mit den Flows.
+- Smoke-Test in der Vorschau: Begrüßung auf Deutsch; „Wie wird das Wetter morgen?“ → „Ich kann nur bei SpesenSnap, deinen Belegen und der Spesenrichtlinie helfen.“ Keine Lizenzsperre.
+- Abweichung vom Bauplan: Tool 4 „Genehmiger erinnern“ sendet keine Mail/Teams-Nachricht (nicht verfügbar), sondern setzt „Letzte Erinnerung“; der Genehmiger sieht das in der App.
+- Nächste Schritte: Einstellungen (Authentifizierung, allgemeines Wissen aus), Spesenrichtlinie als Wissen, 4 Agent-Flows, Themen, 12 Testfälle.
