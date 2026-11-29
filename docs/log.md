@@ -58,3 +58,7 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - Problem: Feldwerte sind Records (`.Value.Text`), nicht Text → `ki.Total.Value.Text`, Umrechnung mit `Value(…, "de-DE")`.
 - Hinweis von Power Apps: kein Copilot-Credit-/AI-Builder-Guthaben in der Umgebung eingetragen; Aufrufe liefen trotzdem (je 8 Copilot Credits laut Antwort).
 - Offen: Handytest (Kamera → KI-Vorschlag → einreichen), Stoppuhr-Vergleich manuell vs. KI (je 5 Belege).
+
+## 29.11.2026 – Feinschliff Erfassen-Screen und zweiter KI-Lauf
+- Foto-Bereich: Platzhalterbild entfernt (UploadedImage1.Image = AddMediaButton1.Media), Fläche vor dem Foto komplett weiß, Hinweistext „Tippen, um den Beleg zu fotografieren oder ein Foto auszuwählen“, Rand 2 px. Version 12 veröffentlicht.
+- 6 fotorealistische KI-generierte Bons (Gemini) gemessen: Datum 6/6, Betrag 6/6, MwSt 5/6, Händler 6/6 Firmenname (davon 4× GmbH statt Ladenname).
