@@ -1,0 +1,7 @@
+BelegID,Dateiname,Haendler,Belegdatum,Brutto,MwSt,Waehrung,Hinweis
+R1,R1_tankstelle_kreuz.jpg,Freie Tankstelle am Kreuz,2025-10-14,90.92,14.05,EUR,"zwei MwSt-Saetze (13,72 + 0,33), Holztisch"
+R2,R2_schuhwelt.jpg,Schuh-Welt City-Galerie,2025-11-08,229.70,36.68,EUR,"Rabattzeile; Positionen ergeben 229,69 (Rundungsfehler im Bild)"
+R3,R3_airport_bar.jpg,Skyline Lounge & Bar,2025-08-22,45.50,7.26,EUR,"Kopf: Flughafen Frankfurt, mehrere Namenszeilen; dunkler Untergrund"
+R4,R4_autohaus.jpg,Autohaus Ost GmbH & Co. KG,2025-09-23,874.00,139.55,EUR,"hoher Betrag, dunkler Untergrund"
+R5,R5_casino.jpg,Spielbank & Casino Baden,2025-10-17,213.50,2.16,EUR,"steuerfreie Spielbankabgabe, Bon gefaltet; als Spesen nicht erstattungsfaehig"
+R6,R6_restaurant_leroufle.jpg,Restaurant LeRoufle,2025-11-21,135.40,21.62,EUR,"Bewirtungsbeleg, Trinkgeld nicht enthalten, schraeg"
