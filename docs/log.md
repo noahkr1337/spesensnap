@@ -62,3 +62,12 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 ## 29.11.2026 – Feinschliff Erfassen-Screen und zweiter KI-Lauf
 - Foto-Bereich: Platzhalterbild entfernt (UploadedImage1.Image = AddMediaButton1.Media), Fläche vor dem Foto komplett weiß, Hinweistext „Tippen, um den Beleg zu fotografieren oder ein Foto auszuwählen“, Rand 2 px. Version 12 veröffentlicht.
 - 6 fotorealistische KI-generierte Bons (Gemini) gemessen: Datum 6/6, Betrag 6/6, MwSt 5/6, Händler 6/6 Firmenname (davon 4× GmbH statt Ladenname).
+
+## 29.11.2026 – Phase 6: Doppelbelege, Erinnerung, Export
+- **Doppelbeleg-Prüfung:** Beim Einreichen sucht die App einen anderen Beleg mit gleichem Händler, Datum und Betrag. Treffer → gelbe Warnung mit der Belegnummer; erst ein zweites Tippen reicht trotzdem ein. Test mit SP-01006 (Kopie von SP-01001): Warnung „Möglicher Doppelbeleg: SP-01001 …“ erscheint, Beleg blieb Entwurf.
+- **Erinnerung:** Flow „SSN Erinnerung“ (täglich 08:00) markiert Belege, die seit über 3 Tagen auf Freigabe warten (`Letzte Erinnerung`). App: roter Hinweis auf der Startseite für Genehmiger, „erinnert TT.MM.“ in der Freigabeliste. Manueller Lauf: SP-01001 markiert.
+- **Export:** Knopf „CSV kopieren“ in Buchhaltung (Semikolon-CSV für deutsches Excel: Belegnummer, Datum, Händler, Kategorie, Brutto, MwSt, Antragsteller). Test: 3 genehmigte Belege im November.
+- Problem: `Copy()` wird in der Studio-Vorschau und in eingebetteten Browsern blockiert („Fehler beim Kopieren von Text in die Zwischenablage“). Lösung: Das CSV erscheint zusätzlich in einem Textfeld unten zum Markieren und Kopieren, mit „Schließen“.
+- Problem: Nach einem Studio-Durchlauf reagierten Galerie-Einträge nicht mehr auf Tippen (`Select(Parent)` ohne OnSelect der Galerie). Lösung: Jedes Element in den drei Galerien navigiert direkt zu scrDetail.
+- App per Lösungsimport aktualisiert (live), beide Flows aktiv.
+- Offen: Catch-Pfad des Freigabe-Flows provozieren, Handytest.

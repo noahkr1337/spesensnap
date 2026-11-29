@@ -1,4 +1,4 @@
-# SpesenSnap – App-Code (Phase 3)
+# SpesenSnap – App-Code (Phase 3–6)
 
 **Stand 29.11.2026:** Die App ist in der Umgebung „SpesenSnap Dev“ (Lösung SpesenSnap) bereits angelegt. Die Screens wurden per Generator direkt in die App-Datei geschrieben und als Lösung importiert. Die App-Prüfung meldet 0 Formelfehler. Die Einfüge-Anleitung unten ist nur noch der Weg für einen Neuaufbau von Hand.
 
@@ -32,3 +32,11 @@ Sieben Screens als Power-Apps-Quellcode (pa.yaml, Schema v3.0, gegen das offizie
 - *Spaltenname unbekannt:* Datenquelle einmal aktualisieren (Daten → … → Aktualisieren).
 - *`'Status (Spesenbelege)'` unbekannt:* in der Formel den Namen des Auswahlfelds per IntelliSense neu wählen; deutsche Oberflächen benennen Auswahlen gelegentlich anders.
 - *`UploadedImage1` unbekannt:* Das „Bild hinzufügen“-Steuerelement aus Schritt 6 fehlt oder wurde anders benannt.
+
+## Ergänzungen Phase 6 (29.11.2026)
+
+- **scrPruefen / btnEinreichen:** Doppelbeleg-Prüfung über `With({dup: LookUp(…)})`, Warnung beim ersten Tippen (`locDupOk`).
+- **scrStart / lblUeberfaellig:** roter Hinweis für Genehmiger, wenn Freigaben länger als 3 Tage warten.
+- **scrFreigaben / lblFrInfo:** zeigt „· erinnert TT.MM.“ aus der Spalte „Letzte Erinnerung“.
+- **scrBuchhaltung:** „CSV kopieren“ plus Rückfall-Panel (recCsvPanel, lblCsvHinweis, txtCsv, btnCsvSchliessen), falls die Zwischenablage gesperrt ist.
+- **Galerien:** Jedes Element in galBelege, galFreigaben und galBuch navigiert direkt mit `Set(gblBeleg, ThisItem); Navigate(scrDetail, …)`.

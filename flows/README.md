@@ -28,3 +28,18 @@ Verbindungsreferenzen: `ssn_Dataverse` (Microsoft Dataverse), `ssn_Genehmigungen
 | Antragsteller ohne Rolleneintrag (SP-01005) | Standardgenehmiger greift | bestanden |
 | Abgelehnten Beleg erneut einreichen (SP-01003) | neue Genehmigung startet | bestanden |
 | Fehlerfall (Catch) | Beleg zurück auf Entwurf | noch nicht provoziert |
+
+## SSN Erinnerung
+
+Geplanter Cloud-Flow in der Lösung SpesenSnap. Definition: `SSN_Erinnerung.definition.json`.
+
+| Schritt | Aktion | Zweck |
+|---|---|---|
+| Trigger | Wiederholung täglich 08:00 (W. Europe Standard Time) | einmal pro Arbeitstag prüfen |
+| Überfällige Belege suchen | Zeilen auflisten in ssn_spesenbelegs, Filter `ssn_status eq 100000001 and ssn_eingereichtam lt addDays(utcNow(), -3)` | eingereicht und seit über 3 Tagen offen |
+| Für jeden Beleg | Zeile aktualisieren: `ssn_letzteerinnerung = utcNow()` | Erinnerung festhalten |
+| Anzahl | Compose mit der Anzahl | im Lauf-Verlauf sichtbar |
+
+Weil es keine Mail gibt, erinnert die App selbst: Auf der Startseite sieht der Genehmiger einen roten Hinweis „1 Freigabe wartet seit über 3 Tagen“, und in „Freigaben“ steht bei jedem Beleg „· erinnert TT.MM.“.
+
+Test (29.11.2026): manueller Lauf erfolgreich, SP-01001 (eingereicht 25.11.) wurde markiert; der Hinweis erscheint auf der Startseite.

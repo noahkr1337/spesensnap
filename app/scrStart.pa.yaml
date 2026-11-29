@@ -182,3 +182,19 @@ Screens:
             Y: =Parent.Height - 60
             Width: =Parent.Width - 48
             Height: =40
+      - lblUeberfaellig:
+          Control: Label
+          Properties:
+            Text: |-
+              =With({n: CountRows(Filter(Spesenbelege, 'Genehmiger (E-Mail)' = User().Email, Belegstatus = 'Belegstatus (Spesenbelege)'.Eingereicht, 'Eingereicht am' < DateAdd(Now(), -3, TimeUnit.Days)))}, If(n = 1, "1 Freigabe wartet", n & " Freigaben warten") & " seit über 3 Tagen – bitte im Genehmigungscenter entscheiden.")
+            Visible: |-
+              =IstGenehmiger && CountRows(Filter(Spesenbelege, 'Genehmiger (E-Mail)' = User().Email, Belegstatus = 'Belegstatus (Spesenbelege)'.Eingereicht, 'Eingereicht am' < DateAdd(Now(), -3, TimeUnit.Days))) > 0
+            Color: =cDanger
+            Fill: =RGBA(253, 231, 233, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =14
+            PaddingLeft: =12
+            X: =24
+            Y: =622
+            Width: =Parent.Width - 48
+            Height: =64

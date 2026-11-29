@@ -74,20 +74,21 @@ Screens:
                   Y: =12
                   Width: =Parent.TemplateWidth - 48
                   Height: =32
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - lblFrInfo:
                 Control: Label
                 Properties:
                   Text: |-
                     =ThisItem.'Antragsteller (E-Mail)' & " · wartet seit " &
-                    DateDiff(ThisItem.'Eingereicht am', Now(), TimeUnit.Days) & " Tagen"
+                    DateDiff(ThisItem.'Eingereicht am', Now(), TimeUnit.Days) & " Tagen" &
+                    If(IsBlank(ThisItem.'Letzte Erinnerung'), "", " · erinnert " & Text(ThisItem.'Letzte Erinnerung', "dd.mm."))
                   Size: =13
                   Color: =If(DateDiff(ThisItem.'Eingereicht am', Now(), TimeUnit.Days) >= 3, cDanger, cMuted)
                   X: =24
                   Y: =50
                   Width: =Parent.TemplateWidth - 48
                   Height: =28
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - recFrTrenner:
                 Control: Rectangle
                 Properties:
@@ -95,7 +96,7 @@ Screens:
                   Height: =1
                   Width: =Parent.TemplateWidth
                   Y: =Parent.TemplateHeight - 1
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
                   X: =0
       - lblLeerFreigaben:
           Control: Label

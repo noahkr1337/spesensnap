@@ -3,7 +3,7 @@ Screens:
     Properties:
       Fill: =cBg
       OnVisible: |-
-        =UpdateContext({locBusy: false, locConfirm: false})
+        =UpdateContext({locBusy: false, locConfirm: false, locDupOk: false})
     Children:
       - recHeaderPruefen:
           Control: Rectangle
@@ -225,11 +225,15 @@ Screens:
             Width: =Parent.Width - 48
             Height: =64
             OnSelect: |-
-              =If(
+              =With({dup: LookUp(Spesenbelege, Händler = txtHaendler.Text && Belegdatum = dpDatum.SelectedDate && Bruttobetrag = Value(txtBetrag.Text) && Spesenbeleg <> gblBeleg.Spesenbeleg)},
+              If(
                   IsBlank(txtHaendler.Text) || IsBlank(ddKategorie.Selected.Value)
                       || !IsNumeric(txtBetrag.Text) || Value(txtBetrag.Text) <= 0
                       || dpDatum.SelectedDate > Today(),
                   Notify("Bitte Händler, Datum, Betrag (größer 0) und Kategorie korrekt ausfüllen.", NotificationType.Error),
+                  !locDupOk && !IsBlank(dup),
+                  UpdateContext({locDupOk: true});
+                  Notify("Möglicher Doppelbeleg: " & dup.Belegnummer & " hat denselben Händler, dasselbe Datum und denselben Betrag. Zum Einreichen trotzdem erneut auf „Einreichen“ tippen.", NotificationType.Warning),
                   UpdateContext({locBusy: true});
                   Patch(Spesenbelege, gblBeleg, {
                       Händler: txtHaendler.Text,
@@ -259,6 +263,7 @@ Screens:
             BorderColor: =cPrimary
             BorderThickness: =2
             Size: =15
+              )
             X: =24
             Y: =Parent.Height - 92
             Width: =(Parent.Width - 60) / 2

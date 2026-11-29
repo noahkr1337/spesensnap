@@ -87,7 +87,7 @@ Screens:
                   Y: =12
                   Width: =Parent.TemplateWidth - 200
                   Height: =32
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - lblGalInfo:
                 Control: Label
                 Properties:
@@ -98,7 +98,7 @@ Screens:
                   Y: =48
                   Width: =Parent.TemplateWidth - 200
                   Height: =28
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - lblGalBetrag:
                 Control: Label
                 Properties:
@@ -111,7 +111,7 @@ Screens:
                   Y: =12
                   Width: =152
                   Height: =32
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - lblGalStatus:
                 Control: Label
                 Properties:
@@ -131,7 +131,7 @@ Screens:
                   Y: =52
                   Width: =112
                   Height: =28
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - recGalTrenner:
                 Control: Rectangle
                 Properties:
@@ -139,7 +139,7 @@ Screens:
                   Height: =1
                   Width: =Parent.TemplateWidth
                   Y: =Parent.TemplateHeight - 1
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
                   X: =0
       - lblLeerMeine:
           Control: Label

@@ -2,7 +2,9 @@ Screens:
   scrBuchhaltung:
     Properties:
       Fill: =cBg
-      OnVisible: =If(!IstBuchhaltung, Notify("Diese Seite ist nur für die Buchhaltung.", NotificationType.Warning))
+      OnVisible: |-
+        =If(!IstBuchhaltung, Notify("Diese Seite ist nur für die Buchhaltung.", NotificationType.Warning));
+        UpdateContext({locCsv: ""})
     Children:
       - recHeaderBuch:
           Control: Rectangle
@@ -88,7 +90,7 @@ Screens:
             Color: =cText
             X: =24
             Y: =192
-            Width: =Parent.Width - 48
+            Width: =Parent.Width - 48 - 196
             Height: =36
       - galBuch:
           Control: Gallery
@@ -120,7 +122,7 @@ Screens:
                   Y: =12
                   Width: =Parent.TemplateWidth - 200
                   Height: =32
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - lblBuInfo:
                 Control: Label
                 Properties:
@@ -131,7 +133,7 @@ Screens:
                   Y: =50
                   Width: =Parent.TemplateWidth - 200
                   Height: =28
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
             - btnAusgezahlt:
                 Control: Classic/Button
                 Properties:
@@ -154,5 +156,77 @@ Screens:
                   Height: =1
                   Width: =Parent.TemplateWidth
                   Y: =Parent.TemplateHeight - 1
-                  OnSelect: =Select(Parent)
+                  OnSelect: =Set(gblBeleg, ThisItem); Navigate(scrDetail, ScreenTransition.Fade)
                   X: =0
+      - btnCsvKopieren:
+          Control: Classic/Button
+          Properties:
+            Text: ="CSV kopieren"
+            AccessibleLabel: ="Genehmigte Belege im Zeitraum als CSV in die Zwischenablage kopieren"
+            OnSelect: |-
+              =UpdateContext({locCsv: "Belegnummer;Belegdatum;Händler;Kategorie;Brutto;MwSt;Antragsteller" & Char(10) & Concat(galBuch.AllItems, Belegnummer & ";" & Text(Belegdatum, "dd.mm.yyyy") & ";" & Händler & ";" & Kategorie.Name & ";" & Text(Bruttobetrag, "0.00") & ";" & Text('MwSt-Betrag', "0.00") & ";" & 'Antragsteller (E-Mail)', Char(10))});
+              Copy(locCsv);
+              Notify(CountRows(galBuch.AllItems) & " Belege als CSV bereit – unten markieren und kopieren, falls die Zwischenablage gesperrt ist.", NotificationType.Information)
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            BorderThickness: =2
+            FontWeight: =FontWeight.Semibold
+            Size: =14
+            X: =Parent.Width - 24 - 180
+            Y: =186
+            Width: =180
+            Height: =48
+      - recCsvPanel:
+          Control: Rectangle
+          Properties:
+            Visible: =!IsBlank(locCsv)
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(200, 200, 200, 1)
+            BorderThickness: =1
+            X: =0
+            Y: =Parent.Height - 330
+            Width: =Parent.Width
+            Height: =330
+      - lblCsvHinweis:
+          Control: Label
+          Properties:
+            Visible: =!IsBlank(locCsv)
+            Text: |-
+              ="CSV-Export: Text markieren und kopieren (Strg+A, Strg+C), dann in Excel einfügen."
+            Color: =cText
+            Size: =13
+            X: =24
+            Y: =Parent.Height - 318
+            Width: =Parent.Width - 48
+            Height: =52
+      - txtCsv:
+          Control: Classic/TextInput
+          Properties:
+            Visible: =!IsBlank(locCsv)
+            Default: =locCsv
+            Mode: =TextMode.MultiLine
+            AccessibleLabel: ="CSV-Export der genehmigten Belege"
+            Size: =12
+            X: =24
+            Y: =Parent.Height - 262
+            Width: =Parent.Width - 48
+            Height: =180
+      - btnCsvSchliessen:
+          Control: Classic/Button
+          Properties:
+            Visible: =!IsBlank(locCsv)
+            Text: ="Schließen"
+            AccessibleLabel: ="CSV-Ansicht schließen"
+            OnSelect: |-
+              =UpdateContext({locCsv: ""})
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            BorderThickness: =2
+            FontWeight: =FontWeight.Semibold
+            Size: =14
+            X: =24
+            Y: =Parent.Height - 72
+            Width: =Parent.Width - 48
+            Height: =48
