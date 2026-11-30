@@ -1,0 +1,11 @@
+<botcomponent schemaname="ssn_spesensnapAssistent.gpt.default">
+  <componenttype>15</componenttype>
+  <description>Beantwortet Fragen zu deinen eigenen Spesenbelegen in SpesenSnap: Summen nach Zeitraum und Kategorie, Status einzelner Belege, offene Freigaben für Genehmiger und Regeln der Spesenrichtlinie. Kann nach Rückfrage eine Erinnerung an einen wartenden Beleg vermerken. Belege erfassen und einreichen geht in der SpesenSnap-App.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>SpesenSnap-Assistent</name>
+  <parentbotid>
+    <schemaname>ssn_spesensnapAssistent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

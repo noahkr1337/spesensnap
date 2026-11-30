@@ -1,0 +1,11 @@
+<botcomponent schemaname="ssn_spesensnapAssistent.topic.OnError">
+  <componenttype>9</componenttype>
+  <description>Dieses Systemthema wird ausgelöst, wenn der Agent auf einen Fehler stößt.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Bei Fehler</name>
+  <parentbotid>
+    <schemaname>ssn_spesensnapAssistent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

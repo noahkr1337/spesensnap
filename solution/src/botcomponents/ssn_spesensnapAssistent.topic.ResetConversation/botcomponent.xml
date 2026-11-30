@@ -1,0 +1,11 @@
+<botcomponent schemaname="ssn_spesensnapAssistent.topic.ResetConversation">
+  <componenttype>9</componenttype>
+  <description>Dieses Systemthema setzt das Gespräch zurück.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Gespräch zurücksetzen</name>
+  <parentbotid>
+    <schemaname>ssn_spesensnapAssistent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

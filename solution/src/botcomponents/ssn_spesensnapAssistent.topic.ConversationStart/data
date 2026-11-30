@@ -1,0 +1,12 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sendMessage_conversationalai01
+      activity:
+        text:
+          - Hallo, ich bin {System.Bot.Name}. Wie kann ich helfen?
+        speak:
+          - Hallo und vielen Dank, dass Sie {System.Bot.Name}, unterstützt von KI, anrufen. Wie kann ich Ihnen heute helfen?

@@ -1,5 +1,6 @@
 # Benötigt die Datenquellen Spesenbelege und das AI-Builder-Modell „Belegverarbeitung“ (Daten → Daten hinzufügen → „Beleg“).
 # „Bild hinzufügen“ (UploadedImage1/AddMediaButton1) liegt auf diesem Screen.
+# AddMediaButton1.AccessibleLabel = "Beleg fotografieren oder Foto auswählen"
 Screens:
   scrErfassen:
     Properties:
@@ -19,6 +20,7 @@ Screens:
           Control: Classic/Icon
           Variant: ChevronLeft
           Properties:
+            TabIndex: =0
             Icon: =Icon.ChevronLeft
             OnSelect: =Back()
             AccessibleLabel: ="Zurück"
@@ -77,8 +79,8 @@ Screens:
                       Set(gblBeleg, Patch(Spesenbelege, gblBeleg, {
                           Händler: ki.MerchantName.Value.Text,
                           Belegdatum: IfError(DateValue(ki.TransactionDate.Value.Text), Blank()),
-                          Bruttobetrag: IfError(Value(Trim(Substitute(Substitute(ki.Total.Value.Text, "EUR", ""), "€", "")), "de-DE"), Blank()),
-                          'MwSt-Betrag': IfError(Value(Trim(Substitute(Substitute(ki.Tax.Value.Text, "EUR", ""), "€", "")), "de-DE"), Blank()),
+                          Bruttobetrag: With({t: Substitute(Substitute(Substitute(Substitute(ki.Total.Value.Text, "EUR", ""), "€", ""), " ", ""), Char(160), "")}, IfError(If("," in t && "." in t, If(Find(".", t) < Find(",", t), Value(t, "de-DE"), Value(t, "en-US")), "," in t, Value(t, "de-DE"), Value(t, "en-US")), Blank())),
+                          'MwSt-Betrag': With({t: Substitute(Substitute(Substitute(Substitute(ki.Tax.Value.Text, "EUR", ""), "€", ""), " ", ""), Char(160), "")}, IfError(If("," in t && "." in t, If(Find(".", t) < Find(",", t), Value(t, "de-DE"), Value(t, "en-US")), "," in t, Value(t, "de-DE"), Value(t, "en-US")), Blank())),
                           'KI-Status': 'KI-Status (Spesenbelege)'.Erkannt
                       }))
                   ),

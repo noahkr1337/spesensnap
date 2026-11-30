@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ssn_AgentDemoNutzer">
+  <defaultvalue>genehmiger@beispiel.de</defaultvalue>
+  <description default="E-Mail, als die der SpesenSnap-Assistent Daten abfragt, solange der Agent ohne Microsoft-Anmeldung läuft (Customer-Assist-Agent im Test). Mit Copilot-Studio-Lizenz durch System.User.Email ersetzen.">
+    <label description="E-Mail, als die der SpesenSnap-Assistent Daten abfragt, solange der Agent ohne Microsoft-Anmeldung läuft (Customer-Assist-Agent im Test). Mit Copilot-Studio-Lizenz durch System.User.Email ersetzen." languagecode="1031" />
+  </description>
+  <displayname default="Agent Demo-Nutzer (E-Mail)">
+    <label description="Agent Demo-Nutzer (E-Mail)" languagecode="1031" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

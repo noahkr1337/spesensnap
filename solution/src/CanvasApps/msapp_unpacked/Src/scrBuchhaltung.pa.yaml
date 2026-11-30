@@ -1,0 +1,189 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrBuchhaltung:
+    Properties:
+      Fill: =cBg
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: =If(!IstBuchhaltung, Notify("Diese Seite ist nur für die Buchhaltung.", NotificationType.Warning))
+    Children:
+      - recHeaderBuch:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =cPrimary
+            Height: =96
+            Width: =Parent.Width
+      - icoZurueckBuch:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="Zurück zur Startseite"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Height: =48
+            Icon: =Icon.ChevronLeft
+            OnSelect: =Navigate(scrStart, ScreenTransition.Fade)
+            Width: =48
+            X: =8
+            Y: =28
+      - lblTitelBuch:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =40
+            Size: =20
+            Text: ="Buchhaltung"
+            Width: =Parent.Width - 88
+            X: =64
+            Y: =32
+      - lblVon:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =cMuted
+            Font: =Font.'Open Sans'
+            Height: =24
+            Size: =13
+            Text: ="Von"
+            Width: =(Parent.Width - 60) / 2
+            X: =24
+            Y: =108
+      - dpVon:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            AccessibleLabel: ="Zeitraum von"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DefaultDate: =Date(Year(Today()), Month(Today()), 1)
+            Font: =Font.'Open Sans'
+            Height: =48
+            IconBackground: =RGBA(56, 96, 178, 1)
+            IconFill: =RGBA(255, 255, 255, 1)
+            Size: =15
+            Width: =(Parent.Width - 60) / 2
+            X: =24
+            Y: =132
+      - lblBis:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =cMuted
+            Font: =Font.'Open Sans'
+            Height: =24
+            Size: =13
+            Text: ="Bis"
+            Width: =(Parent.Width - 60) / 2
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =108
+      - dpBis:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            AccessibleLabel: ="Zeitraum bis"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =48
+            IconBackground: =RGBA(56, 96, 178, 1)
+            IconFill: =RGBA(255, 255, 255, 1)
+            Size: =15
+            Width: =(Parent.Width - 60) / 2
+            X: =36 + (Parent.Width - 60) / 2
+            Y: =132
+      - lblSumme:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =cText
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =15
+            Text: |-
+              ="Genehmigt im Zeitraum: " & CountRows(galBuch.AllItems) & " Belege · " &
+              Text(Sum(galBuch.AllItems, Bruttobetrag), "#,##0.00") & " €"
+            Width: =Parent.Width - 48
+            X: =24
+            Y: =192
+      - galBuch:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =Parent.Height - 236
+            Items: |-
+              =Sort(
+                  Filter(Spesenbelege,
+                      Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt,
+                      Belegdatum >= dpVon.SelectedDate,
+                      Belegdatum <= dpBis.SelectedDate),
+                  Belegdatum, SortOrder.Ascending)
+            TemplateSize: =96
+            Width: =Parent.Width
+            Y: =236
+          Children:
+            - lblBuHaendler:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Color: =cText
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =32
+                  OnSelect: =Select(Parent)
+                  Size: =16
+                  Text: =ThisItem.Händler & " · " & Text(ThisItem.Bruttobetrag, "#,##0.00") & " €"
+                  Width: =Parent.TemplateWidth - 200
+                  X: =24
+                  Y: =12
+            - lblBuInfo:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Color: =cMuted
+                  Font: =Font.'Open Sans'
+                  Height: =28
+                  OnSelect: =Select(Parent)
+                  Size: =13
+                  Text: =Text(ThisItem.Belegdatum, "dd.mm.yyyy") & " · " & ThisItem.Kategorie.Name & " · " & ThisItem.'Antragsteller (E-Mail)'
+                  Width: =Parent.TemplateWidth - 200
+                  X: =24
+                  Y: =50
+            - btnAusgezahlt:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =ColorFade(Self.Fill, -15%)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                  Fill: =cSuccess
+                  Font: =Font.'Open Sans'
+                  Height: =48
+                  HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+                  OnSelect: |-
+                    =Patch(Spesenbelege, ThisItem, {Belegstatus: 'Belegstatus (Spesenbelege)'.Ausgezahlt});
+                    Notify(ThisItem.Belegnummer & " als ausgezahlt markiert.", NotificationType.Success)
+                  PressedBorderColor: =Self.Fill
+                  PressedColor: =Self.Fill
+                  PressedFill: =Self.Color
+                  Size: =13
+                  Text: ="Ausgezahlt"
+                  Width: =136
+                  X: =Parent.TemplateWidth - 160
+                  Y: =24
+            - recBuTrenner:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(225, 223, 221, 1)
+                  Height: =1
+                  OnSelect: =Select(Parent)
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1

@@ -1,0 +1,255 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ssn_Dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nutzer_email": {
+                  "title": "nutzer_email",
+                  "type": "string",
+                  "description": "E-Mail der angemeldeten Person (fest aus der Anmeldung)",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "belegnummer": {
+                  "title": "belegnummer",
+                  "type": "string",
+                  "description": "Belegnummer im Format SP-01002",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "nutzer_email",
+                "belegnummer"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "type": "Scope",
+          "runAfter": {},
+          "actions": {
+            "Beleg_suchen": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "ssn_spesenbelegs",
+                  "$select": "ssn_spesenbelegid,ssn_belegnummer,ssn_genehmigeremail,ssn_eingereichtam,ssn_letzteerinnerung",
+                  "$filter": "ssn_belegnummer eq '@{replace(toUpper(trim(triggerBody()?['belegnummer'])), '''', '''''')}' and ssn_antragstelleremail eq '@{replace(toLower(trim(triggerBody()?['nutzer_email'])), '''', '''''')}' and ssn_status eq 100000001",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Grund": {
+              "type": "Compose",
+              "runAfter": {
+                "Beleg_suchen": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@if(equals(length(body('Beleg_suchen')?['value']), 0), 'Kein eigener eingereichter Beleg mit dieser Nummer.', if(greater(ticks(addDays(coalesce(first(body('Beleg_suchen')?['value'])?['ssn_eingereichtam'], utcNow()), 2)), ticks(utcNow())), 'Der Beleg wartet noch keine 2 Tage; eine Erinnerung ist noch nicht nötig.', if(greater(ticks(addHours(coalesce(first(body('Beleg_suchen')?['value'])?['ssn_letzteerinnerung'], '2000-01-01T00:00:00Z'), 24)), ticks(utcNow())), 'Für diesen Beleg wurde in den letzten 24 Stunden schon erinnert.', '')))"
+            },
+            "Erinnern_moeglich": {
+              "type": "If",
+              "runAfter": {
+                "Grund": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Grund')",
+                      ""
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Erinnerung_vermerken": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "ssn_spesenbelegs",
+                      "recordId": "@first(body('Beleg_suchen')?['value'])?['ssn_spesenbelegid']",
+                      "item/ssn_letzteerinnerung": "@utcNow()"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Antworten_ok": {
+                  "type": "Response",
+                  "kind": "Skills",
+                  "runAfter": {
+                    "Erinnerung_vermerken": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "statusCode": 200,
+                    "body": {
+                      "erfolg": "@true",
+                      "empfaenger": "@coalesce(first(body('Beleg_suchen')?['value'])?['ssn_genehmigeremail'], '')",
+                      "grund": ""
+                    },
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "erfolg": {
+                          "title": "erfolg",
+                          "type": "boolean",
+                          "description": "true, wenn die Erinnerung vermerkt wurde",
+                          "x-ms-dynamically-added": true
+                        },
+                        "empfaenger": {
+                          "title": "empfaenger",
+                          "type": "string",
+                          "description": "E-Mail des Genehmigers",
+                          "x-ms-dynamically-added": true
+                        },
+                        "grund": {
+                          "title": "grund",
+                          "type": "string",
+                          "description": "Begründung, falls nicht erinnert wurde",
+                          "x-ms-dynamically-added": true
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Antworten_nein": {
+                    "type": "Response",
+                    "kind": "Skills",
+                    "runAfter": {},
+                    "inputs": {
+                      "statusCode": 200,
+                      "body": {
+                        "erfolg": "@false",
+                        "empfaenger": "",
+                        "grund": "@{outputs('Grund')}"
+                      },
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "erfolg": {
+                            "title": "erfolg",
+                            "type": "boolean",
+                            "description": "true, wenn die Erinnerung vermerkt wurde",
+                            "x-ms-dynamically-added": true
+                          },
+                          "empfaenger": {
+                            "title": "empfaenger",
+                            "type": "string",
+                            "description": "E-Mail des Genehmigers",
+                            "x-ms-dynamically-added": true
+                          },
+                          "grund": {
+                            "title": "grund",
+                            "type": "string",
+                            "description": "Begründung, falls nicht erinnert wurde",
+                            "x-ms-dynamically-added": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Fehler_melden": {
+          "type": "Response",
+          "kind": "Skills",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "erfolg": "@false",
+              "empfaenger": "",
+              "grund": "Die Erinnerung konnte gerade nicht vermerkt werden."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "erfolg": {
+                  "title": "erfolg",
+                  "type": "boolean",
+                  "description": "true, wenn die Erinnerung vermerkt wurde",
+                  "x-ms-dynamically-added": true
+                },
+                "empfaenger": {
+                  "title": "empfaenger",
+                  "type": "string",
+                  "description": "E-Mail des Genehmigers",
+                  "x-ms-dynamically-added": true
+                },
+                "grund": {
+                  "title": "grund",
+                  "type": "string",
+                  "description": "Begründung, falls nicht erinnert wurde",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

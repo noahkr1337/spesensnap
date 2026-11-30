@@ -1,0 +1,105 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ssn_Dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Taeglich_8_Uhr": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "W. Europe Standard Time",
+            "schedule": {
+              "hours": [
+                "8"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Ueberfaellige_Belege_suchen": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "ssn_spesenbelegs",
+              "$select": "ssn_spesenbelegid,ssn_belegnummer,ssn_genehmigeremail,ssn_eingereichtam",
+              "$filter": "ssn_status eq 100000001 and ssn_eingereichtam lt @{addDays(utcNow(), -3)}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Fuer_jeden_Beleg": {
+          "type": "Foreach",
+          "runAfter": {
+            "Ueberfaellige_Belege_suchen": [
+              "Succeeded"
+            ]
+          },
+          "foreach": "@outputs('Ueberfaellige_Belege_suchen')?['body/value']",
+          "actions": {
+            "Erinnerung_vermerken": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "ssn_spesenbelegs",
+                  "recordId": "@items('Fuer_jeden_Beleg')?['ssn_spesenbelegid']",
+                  "item/ssn_letzteerinnerung": "@utcNow()"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          }
+        },
+        "Anzahl": {
+          "type": "Compose",
+          "runAfter": {
+            "Fuer_jeden_Beleg": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@length(outputs('Ueberfaellige_Belege_suchen')?['body/value'])"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

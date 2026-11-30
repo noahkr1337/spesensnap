@@ -1,0 +1,11 @@
+<botcomponent schemaname="ssn_spesensnapAssistent.topic.ConversationStart">
+  <componenttype>9</componenttype>
+  <description>Dieses Systemthema wird ausgelöst, wenn der Agent eine Aktivität empfängt, die den Beginn eines neuen Gesprächs anzeigt.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Gesprächsbeginn</name>
+  <parentbotid>
+    <schemaname>ssn_spesensnapAssistent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

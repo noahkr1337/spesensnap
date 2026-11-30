@@ -1,0 +1,23 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnSignIn
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_conversationalai20
+      conditions:
+        - id: conditionItem_conversationalai21
+          condition: =System.SignInReason = SignInReason.SignInRequired
+          actions:
+            - kind: SendActivity
+              id: sendMessage_conversationalai22
+              activity:
+                text:
+                  - Melden Sie sich an, um fortzufahren.
+                speak:
+                  - Melden Sie sich an, um fortzufahren.
+
+    - kind: OAuthInput
+      id: oauthInput_conversationalai23
+      title: Anmelden
+      text: Melden Sie sich an, um fortzufahren

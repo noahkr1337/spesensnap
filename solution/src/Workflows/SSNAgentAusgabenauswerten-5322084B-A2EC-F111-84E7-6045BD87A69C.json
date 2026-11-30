@@ -1,0 +1,278 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ssn_Dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nutzer_email": {
+                  "title": "nutzer_email",
+                  "type": "string",
+                  "description": "E-Mail der angemeldeten Person (fest aus der Anmeldung)",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "von": {
+                  "title": "von",
+                  "type": "string",
+                  "description": "Startdatum im Format JJJJ-MM-TT, z. B. 2026-11-01",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "bis": {
+                  "title": "bis",
+                  "type": "string",
+                  "description": "Enddatum inklusive im Format JJJJ-MM-TT, z. B. 2026-11-30",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "statusgruppe": {
+                  "title": "statusgruppe",
+                  "type": "string",
+                  "description": "abgerechnet (Standard), offen oder alle",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "nutzer_email",
+                "von",
+                "bis"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "type": "Scope",
+          "runAfter": {},
+          "actions": {
+            "VonDatum": {
+              "type": "Compose",
+              "runAfter": {},
+              "inputs": "@formatDateTime(triggerBody()?['von'], 'yyyy-MM-dd')"
+            },
+            "BisDatum": {
+              "type": "Compose",
+              "runAfter": {
+                "VonDatum": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@formatDateTime(triggerBody()?['bis'], 'yyyy-MM-dd')"
+            },
+            "EmailXml": {
+              "type": "Compose",
+              "runAfter": {
+                "BisDatum": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@replace(replace(replace(replace(toLower(trim(triggerBody()?['nutzer_email'])), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '\"', '&quot;')"
+            },
+            "StatusBedingung": {
+              "type": "Compose",
+              "runAfter": {
+                "EmailXml": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@if(equals(toLower(trim(coalesce(triggerBody()?['statusgruppe'], 'abgerechnet'))), 'offen'), '<condition attribute=\"ssn_status\" operator=\"eq\" value=\"100000001\" />', if(equals(toLower(trim(coalesce(triggerBody()?['statusgruppe'], 'abgerechnet'))), 'alle'), '<condition attribute=\"ssn_status\" operator=\"in\"><value>100000001</value><value>100000002</value><value>100000004</value></condition>', '<condition attribute=\"ssn_status\" operator=\"in\"><value>100000002</value><value>100000004</value></condition>'))"
+            },
+            "JeKategorie": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "StatusBedingung": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "ssn_spesenbelegs",
+                  "fetchXml": "<fetch aggregate=\"true\"><entity name=\"ssn_spesenbeleg\"><attribute name=\"ssn_bruttobetrag\" alias=\"summe\" aggregate=\"sum\" /><attribute name=\"ssn_spesenbelegid\" alias=\"anzahl\" aggregate=\"count\" /><filter type=\"and\"><condition attribute=\"ssn_antragstelleremail\" operator=\"eq\" value=\"@{outputs('EmailXml')}\" /><condition attribute=\"ssn_belegdatum\" operator=\"on-or-after\" value=\"@{outputs('VonDatum')}\" /><condition attribute=\"ssn_belegdatum\" operator=\"on-or-before\" value=\"@{outputs('BisDatum')}\" />@{outputs('StatusBedingung')}</filter><link-entity name=\"ssn_kategorie\" from=\"ssn_kategorieid\" to=\"ssn_kategorie\" link-type=\"outer\" alias=\"kat\"><attribute name=\"ssn_name\" alias=\"kategorie\" groupby=\"true\" /></link-entity></entity></fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Gesamt": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "JeKategorie": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "ssn_spesenbelegs",
+                  "fetchXml": "<fetch aggregate=\"true\"><entity name=\"ssn_spesenbeleg\"><attribute name=\"ssn_bruttobetrag\" alias=\"summe\" aggregate=\"sum\" /><attribute name=\"ssn_spesenbelegid\" alias=\"anzahl\" aggregate=\"count\" /><filter type=\"and\"><condition attribute=\"ssn_antragstelleremail\" operator=\"eq\" value=\"@{outputs('EmailXml')}\" /><condition attribute=\"ssn_belegdatum\" operator=\"on-or-after\" value=\"@{outputs('VonDatum')}\" /><condition attribute=\"ssn_belegdatum\" operator=\"on-or-before\" value=\"@{outputs('BisDatum')}\" />@{outputs('StatusBedingung')}</filter></entity></fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Auswaehlen": {
+              "type": "Select",
+              "runAfter": {
+                "Gesamt": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('JeKategorie')?['value']",
+                "select": "@concat(coalesce(item()?['kategorie'], 'Ohne Kategorie'), ': ', formatNumber(float(coalesce(item()?['summe'], 0)), 'N2', 'de-DE'), ' € (', string(coalesce(item()?['anzahl'], 0)), ' Belege)')"
+              }
+            }
+          }
+        },
+        "Antworten": {
+          "type": "Response",
+          "kind": "Skills",
+          "runAfter": {
+            "Try": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "gesamt_summe": "@float(coalesce(first(body('Gesamt')?['value'])?['summe'], 0))",
+              "gesamt_anzahl": "@int(coalesce(first(body('Gesamt')?['value'])?['anzahl'], 0))",
+              "je_kategorie": "@join(body('Auswaehlen'), decodeUriComponent('%0A'))",
+              "zeitraum": "@concat(outputs('VonDatum'), ' bis ', outputs('BisDatum'))",
+              "fehler": ""
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "gesamt_summe": {
+                  "title": "gesamt_summe",
+                  "type": "number",
+                  "description": "Exakte Gesamtsumme in Euro",
+                  "x-ms-dynamically-added": true
+                },
+                "gesamt_anzahl": {
+                  "title": "gesamt_anzahl",
+                  "type": "number",
+                  "description": "Anzahl der Belege",
+                  "x-ms-dynamically-added": true
+                },
+                "je_kategorie": {
+                  "title": "je_kategorie",
+                  "type": "string",
+                  "description": "Eine Zeile pro Kategorie mit Summe und Anzahl",
+                  "x-ms-dynamically-added": true
+                },
+                "zeitraum": {
+                  "title": "zeitraum",
+                  "type": "string",
+                  "description": "Ausgewerteter Zeitraum",
+                  "x-ms-dynamically-added": true
+                },
+                "fehler": {
+                  "title": "fehler",
+                  "type": "string",
+                  "description": "Leer, wenn alles geklappt hat",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          }
+        },
+        "Fehler_melden": {
+          "type": "Response",
+          "kind": "Skills",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "gesamt_summe": 0,
+              "gesamt_anzahl": 0,
+              "je_kategorie": "",
+              "zeitraum": "",
+              "fehler": "Die Daten konnten gerade nicht geladen werden."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "gesamt_summe": {
+                  "title": "gesamt_summe",
+                  "type": "number",
+                  "description": "Exakte Gesamtsumme in Euro",
+                  "x-ms-dynamically-added": true
+                },
+                "gesamt_anzahl": {
+                  "title": "gesamt_anzahl",
+                  "type": "number",
+                  "description": "Anzahl der Belege",
+                  "x-ms-dynamically-added": true
+                },
+                "je_kategorie": {
+                  "title": "je_kategorie",
+                  "type": "string",
+                  "description": "Eine Zeile pro Kategorie mit Summe und Anzahl",
+                  "x-ms-dynamically-added": true
+                },
+                "zeitraum": {
+                  "title": "zeitraum",
+                  "type": "string",
+                  "description": "Ausgewerteter Zeitraum",
+                  "x-ms-dynamically-added": true
+                },
+                "fehler": {
+                  "title": "fehler",
+                  "type": "string",
+                  "description": "Leer, wenn alles geklappt hat",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

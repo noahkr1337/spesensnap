@@ -1,0 +1,393 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ssn_Dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nutzer_email": {
+                  "title": "nutzer_email",
+                  "type": "string",
+                  "description": "E-Mail der angemeldeten Person (fest aus der Anmeldung)",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                },
+                "belegnummer": {
+                  "title": "belegnummer",
+                  "type": "string",
+                  "description": "Belegnummer im Format SP-01002",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "nutzer_email",
+                "belegnummer"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "type": "Scope",
+          "runAfter": {},
+          "actions": {
+            "Beleg_suchen": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "ssn_spesenbelegs",
+                  "$select": "ssn_belegnummer,ssn_haendler,ssn_belegdatum,ssn_bruttobetrag,ssn_status,ssn_genehmigeremail,ssn_eingereichtam,ssn_kommentargenehmiger,_ssn_kategorie_value",
+                  "$filter": "ssn_belegnummer eq '@{replace(toUpper(trim(triggerBody()?['belegnummer'])), '''', '''''')}' and (ssn_antragstelleremail eq '@{replace(toLower(trim(triggerBody()?['nutzer_email'])), '''', '''''')}' or ssn_genehmigeremail eq '@{replace(toLower(trim(triggerBody()?['nutzer_email'])), '''', '''''')}')",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Gefunden": {
+              "type": "If",
+              "runAfter": {
+                "Beleg_suchen": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@length(body('Beleg_suchen')?['value'])",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Antworten_gefunden": {
+                  "type": "Response",
+                  "kind": "Skills",
+                  "runAfter": {},
+                  "inputs": {
+                    "statusCode": 200,
+                    "body": {
+                      "gefunden": "@true",
+                      "belegnummer": "@first(body('Beleg_suchen')?['value'])?['ssn_belegnummer']",
+                      "status": "@first(body('Beleg_suchen')?['value'])?['ssn_status@OData.Community.Display.V1.FormattedValue']",
+                      "haendler": "@coalesce(first(body('Beleg_suchen')?['value'])?['ssn_haendler'], '')",
+                      "belegdatum": "@if(empty(first(body('Beleg_suchen')?['value'])?['ssn_belegdatum']), '', formatDateTime(coalesce(first(body('Beleg_suchen')?['value'])?['ssn_belegdatum'], '2000-01-01'), 'dd.MM.yyyy'))",
+                      "betrag": "@float(coalesce(first(body('Beleg_suchen')?['value'])?['ssn_bruttobetrag'], 0))",
+                      "kategorie": "@coalesce(first(body('Beleg_suchen')?['value'])?['_ssn_kategorie_value@OData.Community.Display.V1.FormattedValue'], '')",
+                      "genehmiger": "@coalesce(first(body('Beleg_suchen')?['value'])?['ssn_genehmigeremail'], '')",
+                      "kommentar": "@coalesce(first(body('Beleg_suchen')?['value'])?['ssn_kommentargenehmiger'], '')",
+                      "wartet_tage": "@if(empty(first(body('Beleg_suchen')?['value'])?['ssn_eingereichtam']), 0, div(sub(ticks(utcNow()), ticks(coalesce(first(body('Beleg_suchen')?['value'])?['ssn_eingereichtam'], utcNow()))), 864000000000))",
+                      "fehler": ""
+                    },
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "gefunden": {
+                          "title": "gefunden",
+                          "type": "boolean",
+                          "description": "true, wenn der Beleg gefunden wurde und zur Person gehört",
+                          "x-ms-dynamically-added": true
+                        },
+                        "belegnummer": {
+                          "title": "belegnummer",
+                          "type": "string",
+                          "description": "Belegnummer",
+                          "x-ms-dynamically-added": true
+                        },
+                        "status": {
+                          "title": "status",
+                          "type": "string",
+                          "description": "Status als Text",
+                          "x-ms-dynamically-added": true
+                        },
+                        "haendler": {
+                          "title": "haendler",
+                          "type": "string",
+                          "description": "Händler",
+                          "x-ms-dynamically-added": true
+                        },
+                        "belegdatum": {
+                          "title": "belegdatum",
+                          "type": "string",
+                          "description": "Belegdatum TT.MM.JJJJ",
+                          "x-ms-dynamically-added": true
+                        },
+                        "betrag": {
+                          "title": "betrag",
+                          "type": "number",
+                          "description": "Bruttobetrag in Euro",
+                          "x-ms-dynamically-added": true
+                        },
+                        "kategorie": {
+                          "title": "kategorie",
+                          "type": "string",
+                          "description": "Kategorie",
+                          "x-ms-dynamically-added": true
+                        },
+                        "genehmiger": {
+                          "title": "genehmiger",
+                          "type": "string",
+                          "description": "E-Mail des Genehmigers",
+                          "x-ms-dynamically-added": true
+                        },
+                        "kommentar": {
+                          "title": "kommentar",
+                          "type": "string",
+                          "description": "Kommentar des Genehmigers",
+                          "x-ms-dynamically-added": true
+                        },
+                        "wartet_tage": {
+                          "title": "wartet_tage",
+                          "type": "number",
+                          "description": "Tage seit dem Einreichen (0, wenn nicht eingereicht)",
+                          "x-ms-dynamically-added": true
+                        },
+                        "fehler": {
+                          "title": "fehler",
+                          "type": "string",
+                          "description": "Leer, wenn alles geklappt hat",
+                          "x-ms-dynamically-added": true
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Antworten_nicht_gefunden": {
+                    "type": "Response",
+                    "kind": "Skills",
+                    "runAfter": {},
+                    "inputs": {
+                      "statusCode": 200,
+                      "body": {
+                        "gefunden": "@false",
+                        "belegnummer": "",
+                        "status": "",
+                        "haendler": "",
+                        "belegdatum": "",
+                        "betrag": "@0",
+                        "kategorie": "",
+                        "genehmiger": "",
+                        "kommentar": "",
+                        "wartet_tage": "@0",
+                        "fehler": ""
+                      },
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "gefunden": {
+                            "title": "gefunden",
+                            "type": "boolean",
+                            "description": "true, wenn der Beleg gefunden wurde und zur Person gehört",
+                            "x-ms-dynamically-added": true
+                          },
+                          "belegnummer": {
+                            "title": "belegnummer",
+                            "type": "string",
+                            "description": "Belegnummer",
+                            "x-ms-dynamically-added": true
+                          },
+                          "status": {
+                            "title": "status",
+                            "type": "string",
+                            "description": "Status als Text",
+                            "x-ms-dynamically-added": true
+                          },
+                          "haendler": {
+                            "title": "haendler",
+                            "type": "string",
+                            "description": "Händler",
+                            "x-ms-dynamically-added": true
+                          },
+                          "belegdatum": {
+                            "title": "belegdatum",
+                            "type": "string",
+                            "description": "Belegdatum TT.MM.JJJJ",
+                            "x-ms-dynamically-added": true
+                          },
+                          "betrag": {
+                            "title": "betrag",
+                            "type": "number",
+                            "description": "Bruttobetrag in Euro",
+                            "x-ms-dynamically-added": true
+                          },
+                          "kategorie": {
+                            "title": "kategorie",
+                            "type": "string",
+                            "description": "Kategorie",
+                            "x-ms-dynamically-added": true
+                          },
+                          "genehmiger": {
+                            "title": "genehmiger",
+                            "type": "string",
+                            "description": "E-Mail des Genehmigers",
+                            "x-ms-dynamically-added": true
+                          },
+                          "kommentar": {
+                            "title": "kommentar",
+                            "type": "string",
+                            "description": "Kommentar des Genehmigers",
+                            "x-ms-dynamically-added": true
+                          },
+                          "wartet_tage": {
+                            "title": "wartet_tage",
+                            "type": "number",
+                            "description": "Tage seit dem Einreichen (0, wenn nicht eingereicht)",
+                            "x-ms-dynamically-added": true
+                          },
+                          "fehler": {
+                            "title": "fehler",
+                            "type": "string",
+                            "description": "Leer, wenn alles geklappt hat",
+                            "x-ms-dynamically-added": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Fehler_melden": {
+          "type": "Response",
+          "kind": "Skills",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "gefunden": "@false",
+              "belegnummer": "",
+              "status": "",
+              "haendler": "",
+              "belegdatum": "",
+              "betrag": "@0",
+              "kategorie": "",
+              "genehmiger": "",
+              "kommentar": "",
+              "wartet_tage": "@0",
+              "fehler": "Die Daten konnten gerade nicht geladen werden."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "gefunden": {
+                  "title": "gefunden",
+                  "type": "boolean",
+                  "description": "true, wenn der Beleg gefunden wurde und zur Person gehört",
+                  "x-ms-dynamically-added": true
+                },
+                "belegnummer": {
+                  "title": "belegnummer",
+                  "type": "string",
+                  "description": "Belegnummer",
+                  "x-ms-dynamically-added": true
+                },
+                "status": {
+                  "title": "status",
+                  "type": "string",
+                  "description": "Status als Text",
+                  "x-ms-dynamically-added": true
+                },
+                "haendler": {
+                  "title": "haendler",
+                  "type": "string",
+                  "description": "Händler",
+                  "x-ms-dynamically-added": true
+                },
+                "belegdatum": {
+                  "title": "belegdatum",
+                  "type": "string",
+                  "description": "Belegdatum TT.MM.JJJJ",
+                  "x-ms-dynamically-added": true
+                },
+                "betrag": {
+                  "title": "betrag",
+                  "type": "number",
+                  "description": "Bruttobetrag in Euro",
+                  "x-ms-dynamically-added": true
+                },
+                "kategorie": {
+                  "title": "kategorie",
+                  "type": "string",
+                  "description": "Kategorie",
+                  "x-ms-dynamically-added": true
+                },
+                "genehmiger": {
+                  "title": "genehmiger",
+                  "type": "string",
+                  "description": "E-Mail des Genehmigers",
+                  "x-ms-dynamically-added": true
+                },
+                "kommentar": {
+                  "title": "kommentar",
+                  "type": "string",
+                  "description": "Kommentar des Genehmigers",
+                  "x-ms-dynamically-added": true
+                },
+                "wartet_tage": {
+                  "title": "wartet_tage",
+                  "type": "number",
+                  "description": "Tage seit dem Einreichen (0, wenn nicht eingereicht)",
+                  "x-ms-dynamically-added": true
+                },
+                "fehler": {
+                  "title": "fehler",
+                  "type": "string",
+                  "description": "Leer, wenn alles geklappt hat",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

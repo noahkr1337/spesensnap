@@ -17,6 +17,7 @@ Screens:
           Control: Classic/Icon
           Variant: ChevronLeft
           Properties:
+            TabIndex: =0
             Icon: =Icon.ChevronLeft
             OnSelect: =Back()
             AccessibleLabel: ="Zurück"

@@ -1,0 +1,33 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnSilence
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sendActivity_conversationalai05
+      activity:
+        text:
+          - Sind Sie noch da?
+        speak:
+          - Sind Sie noch da?
+
+    - kind: Question
+      id: question_conversationalai06
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.Var1
+      prompt:
+        text:
+          - Wenn Sie mehr Zeit brauchen, geben Sie einfach Bescheid.
+        speak:
+          - Wenn Sie mehr Zeit brauchen, geben Sie einfach Bescheid.
+
+      entity: StringPrebuiltEntity
+      voiceInputSettings:
+        inputTimeoutResponse:
+          speak:
+            - Wir erkennen keine Aktivität von Ihnen. Auf Wiedersehen.
+
+    - kind: EndConversation
+      id: endConversation_conversationalai07

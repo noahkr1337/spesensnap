@@ -1,0 +1,11 @@
+<botcomponent schemaname="ssn_spesensnapAssistent.topic.Silence">
+  <componenttype>9</componenttype>
+  <description>Ausgelöst, wenn eine Zeitspanne vergangen ist, ohne dass der Benutzer eine Spracheingabe gemacht hat.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Stilleerkennung</name>
+  <parentbotid>
+    <schemaname>ssn_spesensnapAssistent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

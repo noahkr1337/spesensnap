@@ -1,0 +1,25 @@
+{
+  "QualifiedValues": [
+    {
+      "Namespace": "Spesenbelege (Formulare)",
+      "Kind": "default.cds_ssn_spesenbeleg_forms",
+      "Values": {
+        "Informationen": "0c75b450-4a8d-480c-ab59-7f0e0876cd69"
+      }
+    },
+    {
+      "Namespace": "Spesenkategorien (Formulare)",
+      "Kind": "default.cds_ssn_kategorie_forms",
+      "Values": {
+        "Informationen": "b24b292c-5a82-4562-bd40-c07f476eb85a"
+      }
+    },
+    {
+      "Namespace": "Rollenzuordnungen (Formulare)",
+      "Kind": "default.cds_ssn_rollenzuordnung_forms",
+      "Values": {
+        "Informationen": "ea7d39ef-7bff-4e3e-9cab-f4ea885044b5"
+      }
+    }
+  ]
+}

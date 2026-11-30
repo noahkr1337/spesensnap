@@ -1,0 +1,44 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnError
+  id: main
+  actions:
+    - kind: SetVariable
+      id: setVariable_conversationalai13
+      variable: init:Topic.CurrentTime
+      value: =Text(Now(), DateTimeFormat.UTC)
+
+    - kind: ConditionGroup
+      id: condition_conversationalai14
+      conditions:
+        - id: conversationalai14a
+          condition: =System.Conversation.InTestMode = true
+          actions:
+            - kind: SendActivity
+              id: sendMessage_conversationalai15
+              activity: |-
+                Fehlermeldung: {System.Error.Message}
+                Fehlercode: {System.Error.Code}
+                Gesprächs-ID: {System.Conversation.Id}
+                Zeit (UTC): {Topic.CurrentTime}
+
+      elseActions:
+        - kind: SendActivity
+          id: sendMessage_conversationalai16
+          activity:
+            text:
+              - |-
+                Ein Fehler ist aufgetreten.
+                Fehlercode: {System.Error.Code}
+                Gesprächs-ID: {System.Conversation.Id}
+                Zeit (UTC): {Topic.CurrentTime}.
+            speak:
+              - Ein Fehler ist aufgetreten. Versuchen Sie es noch einmal.
+
+    - kind: LogCustomTelemetryEvent
+      id: conversationalai17
+      eventName: OnErrorLog
+      properties: "={ErrorMessage: System.Error.Message, ErrorCode: System.Error.Code, TimeUTC: Topic.CurrentTime, ConversationId: System.Conversation.Id}"
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_conversationalai18

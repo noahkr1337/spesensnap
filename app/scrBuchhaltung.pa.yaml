@@ -18,6 +18,7 @@ Screens:
           Control: Classic/Icon
           Variant: ChevronLeft
           Properties:
+            TabIndex: =0
             Icon: =Icon.ChevronLeft
             OnSelect: =Navigate(scrStart, ScreenTransition.Fade)
             AccessibleLabel: ="Zurück zur Startseite"
@@ -83,8 +84,7 @@ Screens:
           Control: Label
           Properties:
             Text: |-
-              ="Genehmigt im Zeitraum: " & CountRows(galBuch.AllItems) & " Belege · " &
-              Text(Sum(galBuch.AllItems, Bruttobetrag), "#,##0.00") & " €"
+              =With({d: Filter(Spesenbelege, Belegstatus = 'Belegstatus (Spesenbelege)'.Genehmigt, Belegdatum >= dpVon.SelectedDate, Belegdatum <= dpBis.SelectedDate)}, "Genehmigt im Zeitraum: " & CountRows(d) & " Belege · " & Text(Sum(d, Bruttobetrag), "#,##0.00") & " €")
             FontWeight: =FontWeight.Semibold
             Size: =15
             Color: =cText
@@ -96,6 +96,8 @@ Screens:
           Control: Gallery
           Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
           Properties:
+            TabIndex: =0
+            AccessibleLabel: ="Genehmigte Belege im Zeitraum"
             Items: |-
               =Sort(
                   Filter(Spesenbelege,

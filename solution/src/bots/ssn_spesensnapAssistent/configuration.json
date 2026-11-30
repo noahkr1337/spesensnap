@@ -1,0 +1,58 @@
+{
+  "$kind": "BotConfiguration",
+  "channels": [
+    {
+      "$kind": "ChannelDefinition",
+      "id": "Omnichannel",
+      "channelId": "Omnichannel"
+    },
+    {
+      "$kind": "ChannelDefinition",
+      "id": "MsTeams",
+      "channelId": "MsTeams"
+    }
+  ],
+  "settings": {
+    "AgentOrigin": "csux-builder",
+    "BotType": "ConversationalAI",
+    "ConversationalAIAgentProfile": true,
+    "ConversationalAiRuntimeProvider": "MCS",
+    "GenerativeActionsEnabled": true,
+    "TelephonyInitialized": true,
+    "UseSpeechModality": true
+  },
+  "isTelephonyEnabled": true,
+  "isAgentConnectable": true,
+  "voiceProcessingMode": {
+    "$kind": "RealtimeVoiceProcessingMode"
+  },
+  "realtimeVoiceModel": {
+    "$kind": "VoiceAgentModelType",
+    "model": "text"
+  },
+  "botSpeechSettings": {
+    "$kind": "BotSpeechSettings",
+    "latencyMessageDelayInMilliseconds": 500,
+    "minimumPlaybackInMilliseconds": 5000,
+    "isDomainLanguageModelEnabled": false
+  },
+  "gPTSettings": {
+    "$kind": "GPTSettings",
+    "defaultSchemaName": "ssn_spesensnapAssistent.gpt.default"
+  },
+  "aISettings": {
+    "$kind": "AISettings",
+    "useModelKnowledge": false,
+    "isFileAnalysisEnabled": true,
+    "isSemanticSearchEnabled": true,
+    "contentModeration": "Low",
+    "optInUseLatestModels": false,
+    "model": {
+      "$kind": "CurrentModels"
+    }
+  },
+  "recognizer": {
+    "$kind": "GenerativeAIRecognizer"
+  },
+  "enableMemory": false
+}

@@ -1,0 +1,16 @@
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+beginDialog:
+  kind: OnSystemRedirect
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sendActivity_conversationalai08
+      activity:
+        text:
+          - Vielen Dank für Ihren Anruf. Auf Wiedersehen!
+        speak:
+          - Vielen Dank für Ihren Anruf. Auf Wiedersehen!
+
+    - kind: EndConversation
+      id: endConversation_conversationalai09

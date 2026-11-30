@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ssn_StandardGenehmiger">
+  <defaultvalue>genehmiger@beispiel.de</defaultvalue>
+  <description default="E-Mail des Genehmigers, wenn für den Antragsteller keine Rollenzuordnung existiert.">
+    <label description="E-Mail des Genehmigers, wenn für den Antragsteller keine Rollenzuordnung existiert." languagecode="1031" />
+  </description>
+  <displayname default="StandardGenehmiger">
+    <label description="StandardGenehmiger" languagecode="1031" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

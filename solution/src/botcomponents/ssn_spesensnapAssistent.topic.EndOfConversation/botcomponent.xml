@@ -1,0 +1,11 @@
+<botcomponent schemaname="ssn_spesensnapAssistent.topic.EndOfConversation">
+  <componenttype>9</componenttype>
+  <description>Dieses Systemthema wird ausgelöst, wenn das Gespräch endet.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Gesprächsende</name>
+  <parentbotid>
+    <schemaname>ssn_spesensnapAssistent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

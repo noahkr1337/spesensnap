@@ -1,0 +1,257 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ssn_Dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ssn_Genehmigungen"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "StandardGenehmiger (ssn_StandardGenehmiger)": {
+          "defaultValue": "genehmiger@beispiel.de",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ssn_StandardGenehmiger",
+            "description": "Fallback-Genehmiger"
+          }
+        }
+      },
+      "triggers": {
+        "Wenn_ein_Beleg_eingereicht_wird": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "ssn_spesenbeleg",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "ssn_status",
+              "subscriptionRequest/filterexpression": "ssn_status eq 100000001"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "type": "Scope",
+          "runAfter": {},
+          "actions": {
+            "Rolle_des_Antragstellers_suchen": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "ssn_rollenzuordnungs",
+                  "$filter": "ssn_name eq '@{triggerOutputs()?['body/ssn_antragstelleremail']}' and ssn_aktiv eq true",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Genehmiger_bestimmen": {
+              "type": "Compose",
+              "runAfter": {
+                "Rolle_des_Antragstellers_suchen": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@coalesce(first(outputs('Rolle_des_Antragstellers_suchen')?['body/value'])?['ssn_genehmigeremail'], parameters('StandardGenehmiger (ssn_StandardGenehmiger)'))"
+            },
+            "Genehmiger_am_Beleg_speichern": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "ssn_spesenbelegs",
+                  "recordId": "@triggerOutputs()?['body/ssn_spesenbelegid']",
+                  "item/ssn_genehmigeremail": "@{outputs('Genehmiger_bestimmen')}"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Genehmiger_bestimmen": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Genehmigung": {
+              "type": "OpenApiConnectionWebhook",
+              "runAfter": {
+                "Genehmiger_am_Beleg_speichern": [
+                  "Succeeded"
+                ]
+              },
+              "limit": {
+                "timeout": "P14D"
+              },
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_approvals",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval"
+                },
+                "parameters": {
+                  "approvalType": "Basic",
+                  "WebhookApprovalCreationInput/title": "Spesenbeleg @{triggerOutputs()?['body/ssn_belegnummer']}: @{triggerOutputs()?['body/ssn_haendler']}, @{formatNumber(triggerOutputs()?['body/ssn_bruttobetrag'], 'N2', 'de-DE')} €",
+                  "WebhookApprovalCreationInput/assignedTo": "@{outputs('Genehmiger_bestimmen')}",
+                  "WebhookApprovalCreationInput/details": "**Antragsteller:** @{triggerOutputs()?['body/ssn_antragstelleremail']}\n\n**Händler:** @{triggerOutputs()?['body/ssn_haendler']}\n\n**Belegdatum:** @{triggerOutputs()?['body/ssn_belegdatum']}\n\n**Betrag:** @{formatNumber(triggerOutputs()?['body/ssn_bruttobetrag'], 'N2', 'de-DE')} €\n\n**Anlass:** @{triggerOutputs()?['body/ssn_anlass']}\n\nBitte Ablehnungen immer kommentieren.",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Entscheidung_auswerten": {
+              "type": "If",
+              "runAfter": {
+                "Genehmigung": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@body('Genehmigung')?['outcome']",
+                      "Approve"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Status_Genehmigt": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "ssn_spesenbelegs",
+                      "recordId": "@triggerOutputs()?['body/ssn_spesenbelegid']",
+                      "item/ssn_status": 100000002,
+                      "item/ssn_entschiedenam": "@utcNow()",
+                      "item/ssn_entschiedenvon": "@{coalesce(first(body('Genehmigung')?['responses'])?['responder']?['displayName'], first(body('Genehmigung')?['responses'])?['responder']?['email'], '')}",
+                      "item/ssn_kommentargenehmiger": "@{coalesce(first(body('Genehmigung')?['responses'])?['comments'], '')}"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Status_Abgelehnt": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord"
+                      },
+                      "parameters": {
+                        "entityName": "ssn_spesenbelegs",
+                        "recordId": "@triggerOutputs()?['body/ssn_spesenbelegid']",
+                        "item/ssn_status": 100000003,
+                        "item/ssn_entschiedenam": "@utcNow()",
+                        "item/ssn_entschiedenvon": "@{coalesce(first(body('Genehmigung')?['responses'])?['responder']?['displayName'], first(body('Genehmigung')?['responses'])?['responder']?['email'], '')}",
+                        "item/ssn_kommentargenehmiger": "@{coalesce(first(body('Genehmigung')?['responses'])?['comments'], '')}"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Beleg_zuruecksetzen": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "ssn_spesenbelegs",
+                  "recordId": "@triggerOutputs()?['body/ssn_spesenbelegid']",
+                  "item/ssn_status": 100000000,
+                  "item/ssn_kommentargenehmiger": "Die Freigabe konnte nicht abgeschlossen werden (technischer Fehler oder keine Entscheidung innerhalb von 14 Tagen). Bitte erneut einreichen."
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Als_fehlgeschlagen_beenden": {
+              "type": "Terminate",
+              "runAfter": {
+                "Beleg_zuruecksetzen": [
+                  "Succeeded",
+                  "Failed"
+                ]
+              },
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "Freigabe",
+                  "message": "Freigabe fehlgeschlagen für @{triggerOutputs()?['body/ssn_belegnummer']}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}
