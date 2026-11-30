@@ -86,3 +86,10 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - Smoke-Test in der Vorschau: Begrüßung auf Deutsch; „Wie wird das Wetter morgen?“ → „Ich kann nur bei SpesenSnap, deinen Belegen und der Spesenrichtlinie helfen.“ Keine Lizenzsperre.
 - Abweichung vom Bauplan: Tool 4 „Genehmiger erinnern“ sendet keine Mail/Teams-Nachricht (nicht verfügbar), sondern setzt „Letzte Erinnerung“; der Genehmiger sieht das in der App.
 - Nächste Schritte: Einstellungen (Authentifizierung, allgemeines Wissen aus), Spesenrichtlinie als Wissen, 4 Agent-Flows, Themen, 12 Testfälle.
+
+## 30.11.2026 – Phase 7b: Copilot-Studio-Agent „SpesenSnap-Assistent“
+- 4 Agent-Flows per Dataverse-API in der Lösung angelegt und im Agenten als Tools angebunden; Spesenrichtlinie (fiktiv) als Wissensdatei; Anweisungen nach Bauplan; allgemeines Modellwissen aus.
+- Lizenz: Standard-Agent lässt sich mit dem Uni-Konto nicht speichern („Benutzerlizenz nicht gefunden“). Nutzbar ist nur der guthabenbasierte Typ ohne Microsoft-Anmeldung → Nutzer-E-Mail aus Umgebungsvariable `ssn_AgentDemoNutzer` statt `System.User.Email` (weiterhin fest, nie aus dem Chat).
+- Tests im Testbereich: 12/12 bestanden (Details und Soll-Werte in agent/README.md, Screenshots in docs/screenshots/agent/).
+- Korrekturen unterwegs: identische Antwort-Schemas je Flow; `<order alias>` aus aggregierter FetchXML entfernt; `statusfilter` zum Pflichtfeld gemacht; Bestätigungstext für das Erinnerungs-Tool.
+- Testdaten: Bei SP-01001 „Letzte Erinnerung“ für den Erfolgstest zurückgesetzt; der Agent hat sie danach neu gesetzt.

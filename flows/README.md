@@ -43,3 +43,7 @@ Geplanter Cloud-Flow in der Lösung SpesenSnap. Definition: `SSN_Erinnerung.defi
 Weil es keine Mail gibt, erinnert die App selbst: Auf der Startseite sieht der Genehmiger einen roten Hinweis „1 Freigabe wartet seit über 3 Tagen“, und in „Freigaben“ steht bei jedem Beleg „· erinnert TT.MM.“.
 
 Test (29.11.2026): manueller Lauf erfolgreich, SP-01001 (eingereicht 25.11.) wurde markiert; der Hinweis erscheint auf der Startseite.
+
+## Agent-Flows (Phase 7b)
+
+Vier Flows mit dem Trigger „Wenn ein Agent den Flow aufruft“ für den SpesenSnap-Assistenten: `SSN Agent Ausgaben auswerten`, `SSN Agent Belegstatus abrufen`, `SSN Agent Belege auflisten`, `SSN Agent Erinnerung vermerken`. Aufbau, FetchXML und Filter stehen in [agent/README.md](../agent/README.md). Die vollständigen Definitionen kommen mit dem Lösungsexport (Phase 9).
