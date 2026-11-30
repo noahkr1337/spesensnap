@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, label="SpesenSnap – Architektur", labelloc=t, pad=0.4, nodesep=0.5, ranksep=0.6, bgcolor=white];
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, label="SpesenSnap – Architektur (Stand 30.11.2026)", labelloc=t, pad=0.4, nodesep=0.5, ranksep=0.6, bgcolor=white];
   node  [shape=box, style="rounded,filled", fillcolor="#f3f6fa", color="#4a6a8a", fontname="DejaVu Sans", fontsize=13, margin="0.25,0.12"];
   edge  [color="#4a6a8a", fontname="DejaVu Sans", fontsize=11, fontcolor="#333333"];
 
@@ -8,33 +8,30 @@ digraph G {
   appr  [label="Genehmiger", shape=oval, fillcolor="#ffffff"];
   acc   [label="Buchhaltung", shape=oval, fillcolor="#ffffff"];
 
-  app   [label="Canvas-App SpesenSnap\nFoto · Prüfen · Meine Belege\nFreigaben · Buchhaltung · Auswertung", fillcolor="#e3eefb", color="#1f5fa8", penwidth=2];
-  dv    [label="Dataverse\nSpesenbeleg · Kategorie\nRollenzuordnung", shape=cylinder, fillcolor="#eef7ee", color="#2e7d32"];
-  fa    [label="Flow „Beleg analysieren“\n(Power Apps V2)"];
-  ai    [label="AI Builder\nBelegerkennung\n(Fallback: Handeingabe)", fillcolor="#fff6e5", color="#b26a00"];
-  ff    [label="Flow „Freigabe starten“\n(Dataverse-Trigger, Status = Eingereicht)"];
-  apv   [label="Genehmigungen\nTeams / Outlook"];
-  fr    [label="Flow „Erinnerung“\n(täglich 08:00)"];
-  fe    [label="Flow „Export CSV“"];
-  agent [label="Copilot-Studio-Agent\nSpesenSnap-Assistent\n(4 Agent-Flows + Richtlinie)", fillcolor="#f3ecfa", color="#6a3fa0"];
-  dash  [label="Dashboard\n(App-Screen / Power BI)"];
+  app   [label="Canvas-App SpesenSnap (8 Screens)\nFoto · Prüfen (Doppelbeleg-Warnung) · Meine Belege\nFreigaben · Buchhaltung (CSV) · Auswertung", fillcolor="#e3eefb", color="#1f5fa8", penwidth=2];
+  ai    [label="AI Builder\nBelegerkennung (Predict)\nFallback: Handeingabe", fillcolor="#fff6e5", color="#b26a00"];
+  dv    [label="Dataverse\nSpesenbeleg · Spesenkategorie\nRollenzuordnung", shape=cylinder, fillcolor="#eef7ee", color="#2e7d32"];
+  ff    [label="Flow „SSN Freigabe starten“\nDataverse-Trigger (Status = Eingereicht)\nTry/Catch · Fallback-Genehmiger (Umgebungsvariable)"];
+  apv   [label="Power Automate\nGenehmigungscenter"];
+  fr    [label="Flow „SSN Erinnerung“\ntäglich 08:00 · > 3 Tage offen"];
+  agent [label="Copilot-Studio-Agent\nSpesenSnap-Assistent", fillcolor="#f3ecfa", color="#6a3fa0"];
+  af    [label="4 Agent-Flows\nAusgaben (FetchXML-Aggregat) · Belegstatus\nBelege auflisten · Erinnerung vermerken", fillcolor="#f3ecfa", color="#6a3fa0"];
+  pol   [label="Wissen:\nSpesenrichtlinie (fiktiv)", fillcolor="#f3ecfa", color="#6a3fa0"];
 
-  user -> app [label="Beleg fotografieren"];
-  app -> dv  [label="Entwurf / Einreichen"];
-  app -> fa  [label=".Run(BelegID)"];
-  fa -> ai;
-  fa -> dv   [label="erkannte Werte"];
-  dv -> ff   [label="Status geändert"];
-  ff -> apv;
-  apv -> appr;
-  ff -> dv   [label="Entscheidung"];
-  ff -> user [label="Mail / Teams", style=dashed];
-  fr -> appr [label="Erinnerung", style=dashed];
-  dv -> fr;
-  acc -> app;
-  app -> fe [label="Zeitraum"];
-  fe -> acc [label="CSV per Mail", style=dashed];
-  dv -> dash;
+  user -> app  [label="Beleg fotografieren"];
+  app  -> ai   [label="Foto"];
+  ai   -> app  [label="Händler, Datum,\nBetrag, MwSt"];
+  app  -> dv   [label="Entwurf / Einreichen"];
+  dv   -> ff   [label="Status geändert"];
+  ff   -> apv;
+  apv  -> appr [label="Genehmigen / Ablehnen"];
+  ff   -> dv   [label="Entscheidung,\nKommentar"];
+  dv   -> fr;
+  fr   -> dv   [label="Letzte Erinnerung"];
+  appr -> app  [label="Hinweis „wartet > 3 Tage“", style=dashed];
+  acc  -> app  [label="Ausgezahlt · CSV · Auswertung"];
   user -> agent [label="Fragen im Chat", style=dotted];
-  agent -> dv [label="FetchXML / OData", style=dotted];
+  agent -> af  [style=dotted];
+  agent -> pol [style=dotted];
+  af   -> dv   [label="nur eigene Belege\n(E-Mail fest)", style=dotted];
 }

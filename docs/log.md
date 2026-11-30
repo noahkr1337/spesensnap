@@ -93,3 +93,9 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - Tests im Testbereich: 12/12 bestanden (Details und Soll-Werte in agent/README.md, Screenshots in docs/screenshots/agent/).
 - Korrekturen unterwegs: identische Antwort-Schemas je Flow; `<order alias>` aus aggregierter FetchXML entfernt; `statusfilter` zum Pflichtfeld gemacht; Bestätigungstext für das Erinnerungs-Tool.
 - Testdaten: Bei SP-01001 „Letzte Erinnerung“ für den Erfolgstest zurückgesetzt; der Agent hat sie danach neu gesetzt.
+
+## 30.11.2026 – Phase 8/9: Prüfen, absichern, dokumentieren
+- Handytest (SP-01007, 29.11.): Foto → KI „Erkannt“ → eingereicht → Genehmiger gesetzt. **Fehler gefunden:** MwSt 7.564 statt 75,64 (KI liefert „75.64“, App las de-DE). Korrektur: Format am Text erkennen (Komma → de-DE, nur Punkt → en-US, beides → Reihenfolge entscheidet). Wert bei SP-01007 auf 75,64 korrigiert.
+- App-Checker (aus dem Export gelesen): 0 Fehler, 14 Hinweise → TabIndex für Zurück-Pfeile und Galerien, AccessibleLabel für Galerien und Foto-Knopf, Summenzeile Buchhaltung direkt aus der Datenquelle statt `CountRows(galBuch.AllItems)`. Per Lösungsimport live, Rauchtest ok.
+- docs/testplan.md, docs/sicherheit.md, docs/cv-und-linkedin.md, video/drehbuch.md, neues Architekturbild, Screenshots, README überarbeitet.
+- Lösung exportiert (nicht verwaltet), E-Mail/Org-URL/Umgebungs-ID ersetzt, als ZIP und entpackt unter solution/.
