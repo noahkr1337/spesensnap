@@ -25,7 +25,7 @@ Alle Tests mit fiktiven Testdaten in der Umgebung „SpesenSnap Dev“. ✅ = be
 | F3 | Ablehnen mit Kommentar (SP-01003) | Status Abgelehnt, Kommentar sichtbar | 29.11.2026 | ✅ |
 | F4 | Antragsteller ohne Rolle (SP-01005) | Standardgenehmiger aus Umgebungsvariable | 29.11.2026 | ✅ |
 | F5 | Abgelehnten Beleg erneut einreichen | neue Genehmigung | 29.11.2026 | ✅ |
-| F6 | Fehler im Freigabe-Flow (Catch) | Beleg zurück auf Entwurf mit Hinweis | – | ⏳ noch nicht provoziert |
+| F6 | Fehler im Freigabe-Flow (Catch): Standardgenehmiger kurz auf ungültige Adresse, Testbeleg SP-01008 ohne Rolle eingereicht | Beleg zurück auf Entwurf mit Hinweis | 30.11.2026 | ✅ Status Entwurf, Kommentar „Die Freigabe konnte nicht abgeschlossen werden … Bitte erneut einreichen.“ Danach Standardgenehmiger wiederhergestellt |
 | F7 | Erinnerung (täglich 08:00) | Belege > 3 Tage bekommen „Letzte Erinnerung“ | 29./30.11.2026 | ✅ manuell und planmäßig (30.11., 08:00) |
 
 ## KI-Belegerkennung

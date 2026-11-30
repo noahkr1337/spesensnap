@@ -27,7 +27,7 @@ Verbindungsreferenzen: `ssn_Dataverse` (Microsoft Dataverse), `ssn_Genehmigungen
 | Ablehnen mit Kommentar (SP-01003) | Status Abgelehnt, Kommentar „Bewirtungsbeleg fehlt.“ | bestanden |
 | Antragsteller ohne Rolleneintrag (SP-01005) | Standardgenehmiger greift | bestanden |
 | Abgelehnten Beleg erneut einreichen (SP-01003) | neue Genehmigung startet | bestanden |
-| Fehlerfall (Catch) | Beleg zurück auf Entwurf | noch nicht provoziert |
+| Fehlerfall (Catch), 30.11.: ungültiger Standardgenehmiger, SP-01008 | Beleg zurück auf Entwurf | bestanden |
 
 ## SSN Erinnerung
 

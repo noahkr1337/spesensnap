@@ -99,3 +99,4 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - App-Checker (aus dem Export gelesen): 0 Fehler, 14 Hinweise → TabIndex für Zurück-Pfeile und Galerien, AccessibleLabel für Galerien und Foto-Knopf, Summenzeile Buchhaltung direkt aus der Datenquelle statt `CountRows(galBuch.AllItems)`. Per Lösungsimport live, Rauchtest ok.
 - docs/testplan.md, docs/sicherheit.md, docs/cv-und-linkedin.md, video/drehbuch.md, neues Architekturbild, Screenshots, README überarbeitet.
 - Lösung exportiert (nicht verwaltet), E-Mail/Org-URL/Umgebungs-ID ersetzt, als ZIP und entpackt unter solution/.
+- Catch-Pfad getestet: Standardgenehmiger kurz auf ungültigen Wert (eigener Umgebungsvariablenwert), Testbeleg SP-01008 (catch.test@beispiel.de) eingereicht → Genehmigung scheitert → Entwurf mit Hinweis. Testwert wieder gelöscht, Flow neu geladen. Achtung: Flows lesen Umgebungsvariablen erst nach Aus-/Einschalten neu.

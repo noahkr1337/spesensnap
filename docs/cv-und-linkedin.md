@@ -7,7 +7,7 @@ Alle Zahlen stammen aus den Tests in diesem Repository (Stand 30.11.2026). Den S
 **SpesenSnap – Spesen-App mit KI-Belegerkennung** (Power Platform, Portfolio-Projekt, Nov. 2026)
 - Mobile Canvas-App (Power Apps, 8 Screens) mit Dataverse-Datenmodell, Rollen, Doppelbeleg-Prüfung, CSV-Export und Auswertung
 - KI-Belegerkennung mit AI Builder: Betrag 14/15 und Datum 14/15 bei erzeugten Testbelegen, 6/6 bei fotorealistischen Bons; Mensch prüft jeden Vorschlag
-- Freigabe-Workflow in Power Automate mit Fallback-Genehmiger, Fehlerbehandlung (Try/Catch) und täglicher Erinnerung; 5/5 Workflow-Tests bestanden
+- Freigabe-Workflow in Power Automate mit Fallback-Genehmiger, Fehlerbehandlung (Try/Catch) und täglicher Erinnerung; 6/6 Workflow-Tests bestanden (inkl. Fehlerpfad)
 - Copilot-Studio-Agent mit 4 Agent-Flows (FetchXML-Aggregation) und Richtlinien-Wissen; nutzerbezogener Datenzugriff, Bestätigung vor Schreibaktionen; 12/12 Testfälle bestanden
 - Als exportierbare Lösung mit Umgebungsvariablen und Verbindungsreferenzen dokumentiert (GitHub)
 
