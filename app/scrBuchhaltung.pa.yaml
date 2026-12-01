@@ -179,6 +179,21 @@ Screens:
             Y: =186
             Width: =180
             Height: =48
+      - btnDatevExport:
+          Control: Classic/Button
+          Properties:
+            Text: ="DATEV-Export"
+            OnSelect: |-
+              =With({q: Char(34), nl: Char(13) & Char(10)}, UpdateContext({locCsv: q & "EXTF" & q & ";700;21;" & q & "Buchungsstapel" & q & ";13;" & Text(Now(), "yyyymmddhhmmss") & "000;;" & q & "SS" & q & ";;;1001;1;" & Text(Date(Year(dpVon.SelectedDate), 1, 1), "yyyymmdd") & ";4;" & Text(dpVon.SelectedDate, "yyyymmdd") & ";" & Text(dpBis.SelectedDate, "yyyymmdd") & ";" & q & "Spesen SpesenSnap" & q & ";;1;0;0;" & q & "EUR" & q & nl & "Umsatz (ohne Soll/Haben-Kz);Soll/Haben-Kennzeichen;WKZ Umsatz;Kurs;Basis-Umsatz;WKZ Basis-Umsatz;Konto;Gegenkonto (ohne BU-Schlüssel);BU-Schlüssel;Belegdatum;Belegfeld 1;Belegfeld 2;Skonto;Buchungstext" & nl & Concat(galBuch.AllItems, With({n: Bruttobetrag - 'MwSt-Betrag'}, Substitute(Text(Bruttobetrag, "0.00", "en-US"), ".", ",") & ";" & q & "S" & q & ";" & q & "EUR" & q & ";;;;" & Coalesce(Kategorie.Sachkonto, "4900") & ";1740;" & q & If(n > 0 && Abs('MwSt-Betrag' / n - 0.19) < 0.01, "9", n > 0 && Abs('MwSt-Betrag' / n - 0.07) < 0.01, "8", "") & q & ";" & Text(Belegdatum, "ddmm") & ";" & q & Belegnummer & q & ";;;" & q & Left(Substitute(Händler, q, ""), 60) & q), nl)}); Copy(locCsv); Notify(CountRows(galBuch.AllItems) & " Buchungen im DATEV-Format (Buchungsstapel, SKR03) bereit – unten markieren und kopieren, falls die Zwischenablage gesperrt ist.", NotificationType.Information))
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =cPrimary
+            BorderColor: =cPrimary
+            FontWeight: =FontWeight.Semibold
+            Size: =14
+            X: =466
+            Y: =24
+            Width: =150
+            Height: =48
       - recCsvPanel:
           Control: Rectangle
           Properties:

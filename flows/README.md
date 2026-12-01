@@ -47,3 +47,15 @@ Test (29.11.2026): manueller Lauf erfolgreich, SP-01001 (eingereicht 25.11.) wur
 ## Agent-Flows (Phase 7b)
 
 Vier Flows mit dem Trigger „Wenn ein Agent den Flow aufruft“ für den SpesenSnap-Assistenten: `SSN Agent Ausgaben auswerten`, `SSN Agent Belegstatus abrufen`, `SSN Agent Belege auflisten`, `SSN Agent Erinnerung vermerken`. Aufbau, FetchXML und Filter stehen in [agent/README.md](../agent/README.md). Die vollständigen Definitionen kommen mit dem Lösungsexport (Phase 9).
+
+
+## Belegverlauf (Phase 10)
+
+Zwei kleine Flows, damit die Detailansicht eine Zeitleiste zeigen kann. Die bestehenden Flows bleiben unverändert.
+
+| Flow | Trigger | Was er schreibt |
+|---|---|---|
+| `SSN Verlauf protokollieren` · [Definition](SSN_Verlauf_protokollieren.definition.json) | Spesenbeleg hinzugefügt oder geändert, nur Spalte `ssn_status` | Status als Text, Zeitpunkt, Akteur (Antragsteller; bei Entscheidung „Entschieden von“; bei Auszahlung „Buchhaltung“), Kommentar bei Genehmigt/Abgelehnt/zurück auf Entwurf |
+| `SSN Verlauf Erinnerung` · [Definition](SSN_Verlauf_Erinnerung.definition.json) | Spesenbeleg geändert, nur `ssn_letzteerinnerung`, Filter `ssn_letzteerinnerung ne null` | Eintrag „Erinnerung“ an den Genehmiger, egal ob sie vom täglichen Flow oder vom Chat-Assistenten kommt |
+
+Warum zwei Flows: Der Dataverse-Trigger liefert keinen Vorher-Wert. Mit getrennten Spaltenfiltern weiß jeder Flow, was sich geändert hat. Altbelege wurden einmalig aus den vorhandenen Zeitstempeln nachgetragen.

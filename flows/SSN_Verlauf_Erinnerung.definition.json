@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    }
+  },
+  "triggers": {
+    "Wenn_eine_Erinnerung_vermerkt_wird": {
+      "type": "OpenApiConnectionWebhook",
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+          "operationId": "SubscribeWebhookTrigger"
+        },
+        "parameters": {
+          "subscriptionRequest/message": 3,
+          "subscriptionRequest/entityname": "ssn_spesenbeleg",
+          "subscriptionRequest/scope": 4,
+          "subscriptionRequest/filteringattributes": "ssn_letzteerinnerung",
+          "subscriptionRequest/filterexpression": "ssn_letzteerinnerung ne null"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  },
+  "actions": {
+    "Verlaufseintrag_anlegen": {
+      "type": "OpenApiConnection",
+      "runAfter": {},
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+          "operationId": "CreateRecord"
+        },
+        "parameters": {
+          "entityName": "ssn_belegverlaufs",
+          "item/ssn_name": "@{triggerOutputs()?['body/ssn_belegnummer']} · Erinnerung",
+          "item/ssn_status": "Erinnerung",
+          "item/ssn_zeitpunkt": "@utcNow()",
+          "item/ssn_akteur": "SpesenSnap (an @{coalesce(triggerOutputs()?['body/ssn_genehmigeremail'],'Genehmiger')})",
+          "item/ssn_kommentar": "Freigabe offen seit mehr als 3 Tagen",
+          "item/ssn_Beleg@odata.bind": "/ssn_spesenbelegs(@{triggerOutputs()?['body/ssn_spesenbelegid']})"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  }
+}

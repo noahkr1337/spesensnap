@@ -14,7 +14,8 @@ Spesenabrechnung kostet Zeit: Zettel sammeln, Beträge abtippen, der Freigabe hi
 - **Freigabe per Klick:** Beim Einreichen startet automatisch eine Genehmigung beim zuständigen Genehmiger (Fallback-Genehmiger, wenn keiner hinterlegt ist). Entscheidung und Kommentar landen im Beleg.
 - **Kein Hinterherlaufen:** Wartet ein Beleg länger als 3 Tage, wird der Genehmiger täglich erinnert.
 - **Doppelbelege:** Gleicher Händler, gleiches Datum, gleicher Betrag → Warnung vor dem Einreichen.
-- **Buchhaltung:** genehmigte Belege im Zeitraum, „Ausgezahlt“ markieren, CSV für Excel.
+- **Buchhaltung:** genehmigte Belege im Zeitraum, „Ausgezahlt“ markieren, CSV für Excel und ein **DATEV-Export** (Buchungsstapel mit SKR03-Konten und Steuerschlüssel) · [docs/datev/](docs/datev/)
+- **Nachvollziehbar:** Jede Statusänderung und jede Erinnerung landet im **Belegverlauf**; die Detailansicht zeigt ihn als Zeitleiste (wer, wann, mit welchem Kommentar).
 - **Auswertung:** Summe, offene Freigaben, Ø Freigabedauer, Ablehnungsquote, Ausgaben nach Kategorie.
 - **Chat-Assistent:** beantwortet „Wie viel habe ich im November abgerechnet?“ exakt aus der Datenbank, kennt die Spesenrichtlinie und vermerkt nach Rückfrage eine Erinnerung.
 
@@ -26,9 +27,10 @@ Spesenabrechnung kostet Zeit: Zettel sammeln, Beträge abtippen, der Freigabe hi
 |---|---|
 | Canvas-App (8 Screens) | Foto, Prüfen, Meine Belege, Detail, Freigaben, Buchhaltung, Auswertung · Code: [app/](app/) |
 | AI Builder | vorgefertigtes Belegmodell, direkt aus der App aufgerufen (`Predict`); fällt es aus, gibt man die Werte von Hand ein · [ki/](ki/) |
-| Dataverse | Spesenbeleg, Spesenkategorie, Rollenzuordnung |
+| Dataverse | Spesenbeleg, Belegverlauf, Spesenkategorie, Rollenzuordnung |
 | Flow „SSN Freigabe starten“ | Dataverse-Trigger, Genehmigung, Entscheidung zurückschreiben, Try/Catch · [flows/](flows/) |
 | Flow „SSN Erinnerung“ | täglich 08:00, Belege > 3 Tage offen |
+| Flows „SSN Verlauf protokollieren“ / „SSN Verlauf Erinnerung“ | schreiben bei jeder Statusänderung bzw. Erinnerung einen Eintrag in den Belegverlauf |
 | Copilot-Studio-Agent | 4 Agent-Flows + Spesenrichtlinie · [agent/](agent/) |
 
 ## Datenmodell
@@ -36,7 +38,8 @@ Spesenabrechnung kostet Zeit: Zettel sammeln, Beträge abtippen, der Freigabe hi
 | Tabelle | Wichtige Spalten |
 |---|---|
 | Spesenbeleg (`ssn_spesenbeleg`) | Belegnummer (Autonummer SP-xxxxx), Händler, Belegdatum (nur Datum), Bruttobetrag, MwSt-Betrag, Währung, Kategorie (Lookup), Zahlungsart, Anlass, Beleg-Foto, Belegstatus (Entwurf → Eingereicht → Genehmigt/Abgelehnt → Ausgezahlt), KI-Status, Antragsteller/Genehmiger (E-Mail), Eingereicht am, Entschieden am/von, Kommentar, Letzte Erinnerung |
-| Spesenkategorie (`ssn_kategorie`) | Name, Aktiv, Sachkonto |
+| Belegverlauf (`ssn_belegverlauf`) | Beleg (Lookup, kaskadierendes Löschen), Status, Zeitpunkt, Akteur, Kommentar |
+| Spesenkategorie (`ssn_kategorie`) | Name, Aktiv, Sachkonto (SKR03, für den DATEV-Export) |
 | Rollenzuordnung (`ssn_rollenzuordnung`) | E-Mail (Primärspalte), Anzeigename, Rolle (Mitarbeiter, Genehmiger, Buchhaltung, Admin), Genehmiger (E-Mail), Aktiv |
 
 Status-Ablauf und Geschäftsregeln: [docs/konzept.md](docs/konzept.md)

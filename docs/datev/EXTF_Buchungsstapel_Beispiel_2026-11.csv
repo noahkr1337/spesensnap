@@ -1,0 +1,5 @@
+"EXTF";700;21;"Buchungsstapel";13;20261201164500000;;"SS";;;1001;1;20260101;4;20261101;20261130;"Spesen SpesenSnap";;1;0;0;"EUR"
+Umsatz (ohne Soll/Haben-Kz);Soll/Haben-Kennzeichen;WKZ Umsatz;Kurs;Basis-Umsatz;WKZ Basis-Umsatz;Konto;Gegenkonto (ohne BU-Schlüssel);BU-Schlüssel;Belegdatum;Belegfeld 1;Belegfeld 2;Skonto;Buchungstext
+19,29;"S";"EUR";;;;4930;1740;"9";0511;"SP-01002";;;"Papeterie Kohl & Söhne"
+3,00;"S";"EUR";;;;4650;1740;"8";2611;"SP-01009";;;"J. A. Schlossersche Buchhandlung GmbH & Co. KG"
+8,00;"S";"EUR";;;;4660;1740;"";2711;"SP-01005";;;"Parkhaus Testplatz (Fallback-Test)"

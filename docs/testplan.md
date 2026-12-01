@@ -28,6 +28,17 @@ Alle Tests mit fiktiven Testdaten in der Umgebung „SpesenSnap Dev“. ✅ = be
 | F5 | Abgelehnten Beleg erneut einreichen | neue Genehmigung | 29.11.2026 | ✅ |
 | F6 | Fehler im Freigabe-Flow (Catch): Standardgenehmiger kurz auf ungültige Adresse, Testbeleg SP-01008 ohne Rolle eingereicht | Beleg zurück auf Entwurf mit Hinweis | 30.11.2026 | ✅ Status Entwurf, Kommentar „Die Freigabe konnte nicht abgeschlossen werden … Bitte erneut einreichen.“ Danach Standardgenehmiger wiederhergestellt |
 | F7 | Erinnerung (täglich 08:00) | Belege > 3 Tage bekommen „Letzte Erinnerung“ | 29./30.11.2026 | ✅ manuell und planmäßig (30.11., 08:00) |
+| F8 | Verlauf: neuer Beleg (Testbeleg SP-01012, danach gelöscht) | Eintrag „Entwurf“ mit Antragsteller | 01.12.2026 | ✅ |
+| F9 | Verlauf: Buchhaltung setzt SP-01000 auf Ausgezahlt | Eintrag „Ausgezahlt · Buchhaltung“ | 01.12.2026 | ✅ |
+| F10 | Verlauf: Erinnerung an SP-01001 vermerkt | Eintrag „Erinnerung“ mit Genehmiger | 01.12.2026 | ✅ |
+| F11 | Verlauf nachgetragen für alle Altbelege (aus Erstellt/Eingereicht/Entschieden am) | 32 Einträge, Reihenfolge plausibel | 01.12.2026 | ✅ |
+
+## Ausbau (Phase 10)
+
+| Nr. | Test | Erwartung | Datum | Ergebnis |
+|---|---|---|---|---|
+| X1 | Detailansicht zeigt Zeitleiste aus Belegverlauf | Einträge sortiert nach Zeitpunkt, Kommentar bei Ablehnung | 01.12.2026 | Formel ohne Fehler, App veröffentlicht; Sichtprüfung am Handy ⏳ |
+| X2 | DATEV-Export November (3 Belege) | Header EXTF/700/21, Konten 4930/4650/4660, BU 9/8/leer | 01.12.2026 | ✅ nachgerechnet, siehe [docs/datev/](datev/); Klick in der App ⏳ |
 
 ## KI-Belegerkennung
 

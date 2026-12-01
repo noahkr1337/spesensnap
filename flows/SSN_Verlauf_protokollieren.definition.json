@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    }
+  },
+  "triggers": {
+    "Wenn_sich_der_Belegstatus_aendert": {
+      "type": "OpenApiConnectionWebhook",
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+          "operationId": "SubscribeWebhookTrigger"
+        },
+        "parameters": {
+          "subscriptionRequest/message": 4,
+          "subscriptionRequest/entityname": "ssn_spesenbeleg",
+          "subscriptionRequest/scope": 4,
+          "subscriptionRequest/filteringattributes": "ssn_status"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  },
+  "actions": {
+    "Status_als_Text": {
+      "type": "Compose",
+      "runAfter": {},
+      "inputs": "@if(equals(triggerOutputs()?['body/ssn_status'],100000000),'Entwurf',if(equals(triggerOutputs()?['body/ssn_status'],100000001),'Eingereicht',if(equals(triggerOutputs()?['body/ssn_status'],100000002),'Genehmigt',if(equals(triggerOutputs()?['body/ssn_status'],100000003),'Abgelehnt',if(equals(triggerOutputs()?['body/ssn_status'],100000004),'Ausgezahlt','Unbekannt')))))"
+    },
+    "Akteur_bestimmen": {
+      "type": "Compose",
+      "runAfter": {
+        "Status_als_Text": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@if(or(equals(triggerOutputs()?['body/ssn_status'],100000002),equals(triggerOutputs()?['body/ssn_status'],100000003)),coalesce(triggerOutputs()?['body/ssn_entschiedenvon'],'Genehmiger'),if(equals(triggerOutputs()?['body/ssn_status'],100000004),'Buchhaltung',coalesce(triggerOutputs()?['body/ssn_antragstelleremail'],'')))"
+    },
+    "Kommentar_bestimmen": {
+      "type": "Compose",
+      "runAfter": {
+        "Akteur_bestimmen": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@if(or(equals(triggerOutputs()?['body/ssn_status'],100000002),equals(triggerOutputs()?['body/ssn_status'],100000003),equals(triggerOutputs()?['body/ssn_status'],100000000)),coalesce(triggerOutputs()?['body/ssn_kommentargenehmiger'],''),'')"
+    },
+    "Verlaufseintrag_anlegen": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Kommentar_bestimmen": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+          "operationId": "CreateRecord"
+        },
+        "parameters": {
+          "entityName": "ssn_belegverlaufs",
+          "item/ssn_name": "@{triggerOutputs()?['body/ssn_belegnummer']} · @{outputs('Status_als_Text')}",
+          "item/ssn_status": "@{outputs('Status_als_Text')}",
+          "item/ssn_zeitpunkt": "@utcNow()",
+          "item/ssn_akteur": "@{outputs('Akteur_bestimmen')}",
+          "item/ssn_kommentar": "@{outputs('Kommentar_bestimmen')}",
+          "item/ssn_Beleg@odata.bind": "/ssn_spesenbelegs(@{triggerOutputs()?['body/ssn_spesenbelegid']})"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  }
+}

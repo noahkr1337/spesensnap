@@ -90,15 +90,14 @@ Screens:
           Control: Label
           Properties:
             Text: |-
-              ="Eingereicht: " & If(IsBlank(gblBeleg.'Eingereicht am'), "–", Text(gblBeleg.'Eingereicht am', "dd.mm.yyyy hh:mm")) & Char(10) &
-              "Entschieden: " & If(IsBlank(gblBeleg.'Entschieden am'), "–", Text(gblBeleg.'Entschieden am', "dd.mm.yyyy hh:mm") & " von " & gblBeleg.'Entschieden von')
+              =With({v: SortByColumns(Filter(Belegverläufe, Beleg.Spesenbeleg = gblBeleg.Spesenbeleg), "ssn_zeitpunkt", SortOrder.Ascending)}, If(CountRows(v) = 0, "Noch kein Verlauf vorhanden.", Concat(v, Text(ssn_zeitpunkt, "dd.mm.yy hh:mm") & "   " & ssn_status & " · " & ssn_akteur & If(IsBlank(ssn_kommentar), "", " – " & ssn_kommentar), Char(10))))
             VerticalAlign: =VerticalAlign.Top
             Size: =13
             Color: =cMuted
             X: =24
             Y: =640
             Width: =Parent.Width - 48
-            Height: =60
+            Height: =150
       - lblDetailKommentar:
           Control: Label
           Properties:
@@ -112,7 +111,7 @@ Screens:
             PaddingLeft: =16
             PaddingTop: =10
             X: =24
-            Y: =708
+            Y: =798
             Width: =Parent.Width - 48
             Height: =96
       - btnBearbeiten:

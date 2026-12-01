@@ -105,3 +105,12 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 
 - Stoppuhr (Noah): Erfassung mit KI dauert 7–12 s vom Foto bis zum vorausgefüllten Formular; echte Bons per Handykamera und eingefügte Testbelege etwa gleich schnell. Vergleich mit reiner Handeingabe noch offen (A10).
 - Demo-Video aufgenommen und selbst auf YouTube hochgeladen: https://youtu.be/_A3UUR_Rngw. Link in README und CV/LinkedIn-Texten ergänzt.
+
+## 01.12.2026 – Phase 10: Aufräumen und Ausbau
+
+- **Umgebungen:** Die zwei doppelten Developer-Umgebungen vom 28.11. gelöscht (Freigabe von Noah). Eine war leer, in der anderen lag nur ein unbenannter Canvas-App-Entwurf „App“. Das Admin Center meldet: keine Wiederherstellung möglich (0 Tage). „SpesenSnap Dev“ bleibt.
+- **Belegverlauf:** neue Tabelle `ssn_belegverlauf` (per Web-API, in der Lösung), zwei Flows, Altdaten nachgetragen (32 Einträge), Zeitleiste im Detail-Screen. Tests F8–F11 bestanden.
+- **Problem:** Formel im Studio getippt, Fehler „Ungültige Anzahl von Argumenten“. **Ursache:** Das Studio läuft auf Deutsch, dort trennt `;` Argumente und `;;` verkettet Befehle, Dezimalzahlen mit Komma. Im Repo bleibt die neutrale Schreibweise mit `,`.
+- **Problem:** Strg+V eines Buttons im Studio ging nicht (Zwischenablage im eingebetteten Browser gesperrt). **Lösung:** neuen Button einfügen und Eigenschaften setzen.
+- **DATEV-Export:** Spalte Sachkonto der Kategorien mit SKR03-Konten befüllt (Demo), Knopf „DATEV-Export“ in Buchhaltung. Ergebnis für November nachgerechnet. Grenzen in docs/datev/README.md.
+- **Nebenbefund:** SP-01009 (Buchhandlung, 3,00 €, MwSt 0,20 €) passt zu 7 % Buchpreis-MwSt, der Betrag ist also plausibel. SP-01007 (IKEA 511,67 €) steht in der Kategorie Bewirtung und hat einen gemischten Steuersatz; SP-01011 hat Belegdatum 2023. Beides fällt im DATEV-Export auf.
