@@ -4,12 +4,29 @@ Alle Zahlen stammen aus den Tests in diesem Repository (Stand 01.12.2026). Eine 
 
 ## Lebenslauf – Projekteintrag
 
-**SpesenSnap – Spesen-App mit KI-Belegerkennung** (Power Platform, Portfolio-Projekt, Nov. 2026)
-- Mobile Canvas-App (Power Apps, 8 Screens) mit Dataverse-Datenmodell, Rollen, Doppelbeleg-Prüfung, CSV-Export und Auswertung
-- KI-Belegerkennung mit AI Builder: Foto bis vorausgefülltes Formular in 7–12 s; Betrag 14/15 und Datum 14/15 bei erzeugten Testbelegen, 6/6 bei fotorealistischen Bons; Mensch prüft jeden Vorschlag
-- Freigabe-Workflow in Power Automate mit Fallback-Genehmiger, Fehlerbehandlung (Try/Catch) und täglicher Erinnerung; 6/6 Workflow-Tests bestanden (inkl. Fehlerpfad)
-- Copilot-Studio-Agent mit 4 Agent-Flows (FetchXML-Aggregation) und Richtlinien-Wissen; nutzerbezogener Datenzugriff, Bestätigung vor Schreibaktionen; 12/12 Testfälle bestanden
-- Als exportierbare Lösung mit Umgebungsvariablen und Verbindungsreferenzen dokumentiert (GitHub)
+Abschnitt „Projekte“. Bei Bewerbungen auf Power-Platform- oder Low-Code-Stellen direkt nach dem Profil bzw. vor der Ausbildung.
+
+**Lange Fassung**
+
+**SpesenSnap – Spesen-App mit KI-Belegerkennung** · Portfolio-Projekt · 11/2026 – 12/2026
+*Power Apps · Dataverse · Power Automate · AI Builder · Copilot Studio · Power BI*
+- Mobile Canvas-App (8 Screens) mit Dataverse-Datenmodell, drei Rollen, Doppelbeleg-Prüfung und lückenlosem Belegverlauf
+- KI-Belegerkennung mit AI Builder: vom Foto zum ausgefüllten Formular in 7–12 s; Betrag bei 14 von 15 Testbelegen korrekt, jeder Vorschlag wird vom Menschen bestätigt
+- Freigabe-Workflow in Power Automate mit Fallback-Genehmiger, Fehlerbehandlung und täglicher Erinnerung; 6/6 Workflow-Tests bestanden
+- Chat-Assistent in Copilot Studio mit 4 Agent-Flows: exakte Summen aus der Datenbank, Zugriff nur auf eigene Belege; 12/12 Testfälle bestanden
+- DATEV-Export (Buchungsstapel, SKR03) und Power-BI-Bericht, als Power-BI-Projekt in Git versioniert
+- Code, Tests, Doku: github.com/noahkr1337/spesensnap · Demo-Video: youtu.be/_A3UUR_Rngw
+
+**Kurze Fassung (für einen einseitigen Lebenslauf)**
+
+**SpesenSnap – Spesen-App mit KI-Belegerkennung** · Portfolio-Projekt · 11/2026 – 12/2026
+- Mobile Power-Apps-Lösung mit Dataverse, KI-Belegerkennung (AI Builder), Freigabe-Workflow (Power Automate), Chat-Assistent (Copilot Studio) und Power-BI-Bericht
+- Gemessen: Foto bis ausgefülltes Formular in 7–12 s; 6/6 Workflow- und 12/12 Agent-Tests bestanden
+- github.com/noahkr1337/spesensnap · Demo-Video: youtu.be/_A3UUR_Rngw
+
+**Abschnitt „Kenntnisse“**
+
+Microsoft Power Platform: Power Apps (Canvas, Power Fx), Dataverse, Power Automate, AI Builder, Copilot Studio · Power BI (Power Query, DAX) · Git/GitHub
 
 ## LinkedIn – Beitrag (Vorschlag)
 
