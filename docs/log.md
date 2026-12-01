@@ -100,3 +100,8 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - docs/testplan.md, docs/sicherheit.md, docs/cv-und-linkedin.md, video/drehbuch.md, neues Architekturbild, Screenshots, README überarbeitet.
 - Lösung exportiert (nicht verwaltet), E-Mail/Org-URL/Umgebungs-ID ersetzt, als ZIP und entpackt unter solution/.
 - Catch-Pfad getestet: Standardgenehmiger kurz auf ungültigen Wert (eigener Umgebungsvariablenwert), Testbeleg SP-01008 (catch.test@beispiel.de) eingereicht → Genehmigung scheitert → Entwurf mit Hinweis. Testwert wieder gelöscht, Flow neu geladen. Achtung: Flows lesen Umgebungsvariablen erst nach Aus-/Einschalten neu.
+
+## 01.12.2026 – Stoppuhr und Demo-Video
+
+- Stoppuhr (Noah): Erfassung mit KI dauert 7–12 s vom Foto bis zum vorausgefüllten Formular; echte Bons per Handykamera und eingefügte Testbelege etwa gleich schnell. Vergleich mit reiner Handeingabe noch offen (A10).
+- Demo-Video aufgenommen und selbst auf YouTube hochgeladen: https://youtu.be/_A3UUR_Rngw. Link in README und CV/LinkedIn-Texten ergänzt.
