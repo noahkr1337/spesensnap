@@ -127,3 +127,8 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 
 - 4 Belege mit KI: 8,2 / 10,0 / 11,4 / 7,5 s, Ø 9,3 s (zuerst versehentlich als Handeingabe eingetragen, korrigiert).
 - Handeingabe (A10): Noah schätzt 20–25 s; Messung steht aus, deshalb noch keine Ersparnis in README/CV.
+
+## 01.12.2026 – Stoppuhr Handeingabe (A10)
+
+- 4 Belege von Hand: 17,0 / 22,5 / 25,0 / 20,1 s, Ø 21,2 s. Mit KI (A9): Ø 9,3 s → rund 56 % schneller (Faktor 2,3).
+- Grenzen: je 4 Belege, ein Tester, gestoppt bis zum ausgefüllten Formular (Prüfen vor dem Einreichen nicht enthalten). In README, Testplan und CV-Texten eingetragen.

@@ -61,7 +61,7 @@ Power-BI-Bericht: ![Power BI](docs/screenshots/powerbi.png)
 |---|---|
 | KI-Erkennung, 15 erzeugte Testbelege | Händler 15/15, Datum 14/15, Betrag 14/15, MwSt 11/15, Ø 4,7 s |
 | KI-Erkennung, 6 fotorealistische Bons | Datum 6/6, Betrag 6/6, MwSt 5/6, Ø 5,5 s |
-| Erfassungszeit mit KI (Stoppuhr) | 7,5–11,4 s vom Foto bis zum vorausgefüllten Formular, Ø 9,3 s (4 Belege). Vergleich mit Handeingabe folgt |
+| Erfassungszeit (Stoppuhr, je 4 Belege) | mit KI Ø 9,3 s (7,5–11,4 s), von Hand Ø 21,2 s (17–25 s) bis zum ausgefüllten Formular → **rund 56 % schneller**. Kleine Stichprobe, ein Tester; Prüfen vor dem Einreichen nicht mitgemessen |
 | Handytest (echtes Foto) | eingereicht, KI-Status „Erkannt“, Genehmigung gestartet; dabei Zahlenformat-Fehler bei der MwSt gefunden und behoben |
 | Freigabe-Flow | 6/6 Tests (Genehmigen, Ablehnen mit Kommentar, Fallback-Genehmiger, erneut einreichen, Fehlerpfad) |
 | Auswertung | 4/4 Kennzahlen stimmen mit direkter Dataverse-Abfrage überein |
