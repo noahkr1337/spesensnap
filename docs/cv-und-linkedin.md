@@ -23,7 +23,7 @@ Alle Zahlen stammen aus den Tests in diesem Repository (Stand 01.12.2026). Eine 
 > • Ein Agent wird erst durch Leitplanken außerhalb des Modells verlässlich.
 >
 > Tech: Power Apps · Dataverse · Power Automate · AI Builder · Copilot Studio
-> Code, Tests und ehrliche Grenzen: [GitHub-Link] · Demo-Video: https://youtu.be/_A3UUR_Rngw
+> Code, Tests und ehrliche Grenzen: https://github.com/noahkr1337/spesensnap · Demo-Video: https://youtu.be/_A3UUR_Rngw
 
 ## Interview – kurze Antworten
 
