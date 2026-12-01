@@ -15,7 +15,7 @@ Alle Tests mit fiktiven Testdaten in der Umgebung „SpesenSnap Dev“. ✅ = be
 | A7 | Auswertung November gegen Dataverse | 84,49 € · 1 wartend · Ø 6,45 Std. · 25 % | 30.11.2026 | ✅ (nach Korrektur der Prozentformel) |
 | A8 | Handytest: Foto → KI → prüfen → einreichen | Beleg eingereicht, KI-Status „Erkannt“, Genehmiger gesetzt | 29.11.2026 | ✅ SP-01007. Gefunden: MwSt 7.564 statt 75,64 → Zahlenformat korrigiert (30.11.) |
 | A9 | Stoppuhr: Erfassung mit KI | Zeit vom Foto bis zum vorausgefüllten Formular | 01.12.2026 | ✅ 7–12 s, echte Bons per Kamera und eingefügte Testbelege etwa gleich schnell |
-| A10 | Stoppuhr: Erfassung von Hand (Vergleich) | Zeitersparnis gegenüber A9 | – | ⏳ |
+| A10 | Stoppuhr: Erfassung von Hand (Vergleich) | Zeitersparnis gegenüber A9 | 01.12.2026 | ✅ gemessen: 8,2 / 10,0 / 11,4 / 7,5 s, Ø 9,3 s. **Kein messbarer Zeitvorteil** der KI (A9: 7–12 s) |
 
 ## Flows
 

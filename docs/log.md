@@ -122,3 +122,8 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - **Problem:** Im Speichern-Dialog ließ sich kein neuer Ordner anlegen. **Lösung:** Ordner vorher angelegt und den vollständigen Pfad ins Feld „Dateiname“ getippt.
 - Prüfung: Genehmigte Ausgaben 1.004,21 €, 1 offene Freigabe, Ø 16,4 Std. Durchlaufzeit (8 Belege), Ablehnungsquote 13 % (1 von 8). In Python aus der CSV nachgerechnet, alles gleich.
 - Der Bericht zeigt Datenfehler aus den Handytests (IKEA als Bewirtung, Belegdatum 2023/2025). Sie stehen in powerbi/README.md.
+
+## 01.12.2026 – Stoppuhr Handeingabe (A10)
+
+- Noah hat 4 Belege von Hand erfasst: 8,2 / 10,0 / 11,4 / 7,5 s (Ø 9,3 s). Mit KI: 7–12 s (A9).
+- Ergebnis: Bei kurzen Kassenbons **kein messbarer Zeitvorteil** der KI. In README, Testplan und CV-Texten so eingetragen; keine Zeitersparnis behauptet.
