@@ -1,0 +1,6 @@
+/// Ordner mit belege.csv, kategorien.csv und verlauf.csv (Export aus Dataverse). Nach dem Klonen anpassen.
+expression DatenOrdner = "C:\Users\Noahs\Downloads\SpesenSnap-BI\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d5e816b9-dbb2-5029-9e73-b76fabaf3531
+
+	annotation PBI_ResultType = Text
+

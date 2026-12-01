@@ -1,0 +1,13 @@
+relationship 56321e38-0f73-5f09-8228-039367d0b9b7
+	fromColumn: Belege.Kategorie
+	toColumn: Kategorien.Kategorie
+
+relationship 1f4aab09-7f52-5467-aff8-0769557aaa14
+	fromColumn: Verlauf.Belegnummer
+	toColumn: Belege.Belegnummer
+
+relationship fff7c9a0-9c73-477c-a0ea-6dd730ecc661
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Belege.Belegdatum
+	toColumn: LocalDateTable_69dd0ad1-293d-43f9-97c6-06534f4006e4.Date
+

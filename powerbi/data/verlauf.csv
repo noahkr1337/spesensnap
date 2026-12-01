@@ -1,0 +1,35 @@
+Belegnummer,Status,Zeitpunkt,Akteur
+SP-01004,Entwurf,2026-10-03 18:19:00,Noah Kranich
+SP-01004,Eingereicht,2026-10-03 18:20:00,Noah Kranich
+SP-01004,Genehmigt,2026-10-06 10:00:00,Noah Kranich
+SP-01000,Entwurf,2026-11-13 09:29:00,Noah Kranich
+SP-01000,Eingereicht,2026-11-13 09:30:00,Noah Kranich
+SP-01000,Genehmigt,2026-11-14 11:05:00,Noah Kranich
+SP-01001,Entwurf,2026-11-25 08:39:00,Noah Kranich
+SP-01001,Eingereicht,2026-11-25 08:40:00,Noah Kranich
+SP-01002,Entwurf,2026-11-29 18:30:42,Noah Kranich
+SP-01003,Entwurf,2026-11-29 18:30:42,Noah Kranich
+SP-01004,Ausgezahlt,2026-11-29 18:30:42,Buchhaltung
+SP-01005,Entwurf,2026-11-29 22:34:26,max.muster@beispiel.de
+SP-01002,Eingereicht,2026-11-29 22:34:49,Noah Kranich
+SP-01003,Eingereicht,2026-11-29 22:35:26,Noah Kranich
+SP-01005,Eingereicht,2026-11-29 22:35:26,max.muster@beispiel.de
+SP-01002,Genehmigt,2026-11-29 22:39:19,Noah Kranich
+SP-01003,Abgelehnt,2026-11-29 22:39:53,Noah Kranich
+SP-01005,Genehmigt,2026-11-29 22:40:16,Noah Kranich
+SP-01006,Entwurf,2026-11-29 23:35:18,Noah Kranich
+SP-01007,Entwurf,2026-11-29 23:57:06,Noah Kranich
+SP-01007,Eingereicht,2026-11-29 23:58:06,Noah Kranich
+SP-01008,Entwurf,2026-11-30 11:39:21,catch.test@beispiel.de
+SP-01008,Eingereicht,2026-11-30 11:40:21,catch.test@beispiel.de
+SP-01008,Entwurf,2026-11-30 11:40:54,SpesenSnap (Fehlerbehandlung)
+SP-01009,Entwurf,2026-11-30 18:23:18,Noah Kranich
+SP-01009,Eingereicht,2026-11-30 18:24:18,Noah Kranich
+SP-01009,Genehmigt,2026-11-30 19:26:11,Noah Kranich
+SP-01001,Erinnerung,2026-12-01 08:01:04,SpesenSnap (an Noah Kranich)
+SP-01011,Entwurf,2026-12-01 15:49:20,Noah Kranich
+SP-01011,Eingereicht,2026-12-01 15:50:20,Noah Kranich
+SP-01011,Genehmigt,2026-12-01 16:11:02,Noah Kranich
+SP-01007,Genehmigt,2026-12-01 16:11:09,Noah Kranich
+SP-01000,Ausgezahlt,2026-12-01 16:26:02,Buchhaltung
+SP-01001,Erinnerung,2026-12-01 16:26:08,SpesenSnap (an Noah Kranich)

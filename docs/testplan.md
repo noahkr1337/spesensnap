@@ -38,6 +38,7 @@ Alle Tests mit fiktiven Testdaten in der Umgebung „SpesenSnap Dev“. ✅ = be
 | Nr. | Test | Erwartung | Datum | Ergebnis |
 |---|---|---|---|---|
 | X1 | Detailansicht zeigt Zeitleiste aus Belegverlauf | Einträge sortiert nach Zeitpunkt, Kommentar bei Ablehnung | 01.12.2026 | Formel ohne Fehler, App veröffentlicht; Sichtprüfung am Handy ⏳ |
+| X3 | Power-BI-Bericht: 4 Kennzahlen gegen Nachrechnung aus belege.csv | 1.004,21 € · 1 · 16,4 Std. · 13 % | 01.12.2026 | ✅ alle vier stimmen |
 | X2 | DATEV-Export November (3 Belege) | Header EXTF/700/21, Konten 4930/4650/4660, BU 9/8/leer | 01.12.2026 | ✅ nachgerechnet, siehe [docs/datev/](datev/); Klick in der App ⏳ |
 
 ## KI-Belegerkennung

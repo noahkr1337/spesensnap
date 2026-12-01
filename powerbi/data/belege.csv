@@ -1,0 +1,12 @@
+Belegnummer,Belegdatum,Haendler,Kategorie,Bruttobetrag,MwSt,Status,KI-Status,Zahlungsart,Eingereicht am,Entschieden am,Antragsteller
+SP-01000,2026-11-12,Trattoria Lechblick,Bewirtung,57.2,9.13,Ausgezahlt,Erkannt,Firmenkarte,2026-11-13 09:30:00,2026-11-14 11:05:00,Noah Kranich
+SP-01001,2026-11-03,Taxi Wertach-Ruf,Reisekosten,23.4,1.53,Eingereicht,Erkannt,Bar,2026-11-25 08:40:00,,Noah Kranich
+SP-01002,2026-11-05,Papeterie Kohl & Söhne,Büromaterial,19.29,3.08,Genehmigt,Manuell,Bar,2026-11-29 22:34:49,2026-11-29 22:39:19,Noah Kranich
+SP-01003,2026-11-20,Café Kornblume,Bewirtung,10,1.6,Abgelehnt,Erkannt,Privat ausgelegt,2026-11-29 22:35:26,2026-11-29 22:39:53,Noah Kranich
+SP-01004,2026-10-02,Akademie Datenfluss GmbH,Fortbildung,390,62.27,Ausgezahlt,Erkannt,Privat ausgelegt,2026-10-03 18:20:00,2026-10-06 10:00:00,Noah Kranich
+SP-01005,2026-11-27,Parkhaus Testplatz (Fallback-Test),Reisekosten,8,,Genehmigt,Nicht geprüft,Privat ausgelegt,2026-11-29 22:35:26,2026-11-29 22:40:16,max.muster@beispiel.de
+SP-01006,2026-11-03,Taxi Wertach-Ruf,Reisekosten,23.4,,Entwurf,Nicht geprüft,Privat ausgelegt,,,Noah Kranich
+SP-01007,2025-10-04,IKEA Deutschland,Bewirtung,511.67,75.64,Genehmigt,Erkannt,Privat ausgelegt,2026-11-29 23:58:06,2026-12-01 16:11:09,Noah Kranich
+SP-01008,2026-11-30,Catch-Test (Fehlerpfad),,1,,Entwurf,Nicht geprüft,Privat ausgelegt,2026-11-30 11:40:21,,catch.test@beispiel.de
+SP-01009,2026-11-26,J. A. Schlossersche Buchhandlung GmbH & Co. KG,Bewirtung,3,0.2,Genehmigt,Erkannt,Privat ausgelegt,2026-11-30 18:24:18,2026-11-30 19:26:11,Noah Kranich
+SP-01011,2023-10-12,BÄCKEREI SONNENSCHEIN,Bewirtung,15.05,,Genehmigt,Erkannt,Privat ausgelegt,2026-12-01 15:50:20,2026-12-01 16:11:02,Noah Kranich

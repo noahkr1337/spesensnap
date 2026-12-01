@@ -1,0 +1,52 @@
+table Verlauf
+	lineageTag: 48faf176-a809-54ca-a71b-1349032234e1
+
+	measure Statuswechsel = COUNTROWS(Verlauf)
+		formatString: 0
+		lineageTag: c8bea6a6-b98b-54b4-94de-13a66f5c5c60
+
+	column Belegnummer
+		dataType: string
+		lineageTag: 92d9976e-c4bb-5846-b9da-56f5fabadb56
+		summarizeBy: none
+		sourceColumn: Belegnummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 50440254-6a3f-52f2-a91f-b98d44b01af9
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zeitpunkt
+		dataType: dateTime
+		formatString: dd.MM.yyyy HH:mm
+		lineageTag: 141d5cc1-41c0-55cf-934e-12a3c4c67f75
+		summarizeBy: none
+		sourceColumn: Zeitpunkt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Akteur
+		dataType: string
+		lineageTag: 9926275b-f73f-5e48-8b6a-693d7767db87
+		summarizeBy: none
+		sourceColumn: Akteur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Verlauf = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(DatenOrdner & "verlauf.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Kopf = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    Typen = Table.TransformColumnTypes(Kopf, {{"Belegnummer", type text}, {"Status", type text}, {"Zeitpunkt", type datetime}, {"Akteur", type text}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

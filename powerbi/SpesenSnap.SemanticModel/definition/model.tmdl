@@ -1,0 +1,23 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: de-DE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Belege","Kategorien","Verlauf","DatenOrdner"]
+
+ref table Belege
+ref table Kategorien
+ref table Verlauf
+ref table DateTableTemplate_755651bb-b6ba-422d-b836-882494bb2edf
+ref table LocalDateTable_69dd0ad1-293d-43f9-97c6-06534f4006e4
+
+ref cultureInfo de-DE
+

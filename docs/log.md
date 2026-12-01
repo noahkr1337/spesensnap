@@ -114,3 +114,11 @@ Format: Datum · was gebaut · Problem · Lösung · Screenshot
 - **Problem:** Strg+V eines Buttons im Studio ging nicht (Zwischenablage im eingebetteten Browser gesperrt). **Lösung:** neuen Button einfügen und Eigenschaften setzen.
 - **DATEV-Export:** Spalte Sachkonto der Kategorien mit SKR03-Konten befüllt (Demo), Knopf „DATEV-Export“ in Buchhaltung. Ergebnis für November nachgerechnet. Grenzen in docs/datev/README.md.
 - **Nebenbefund:** SP-01009 (Buchhandlung, 3,00 €, MwSt 0,20 €) passt zu 7 % Buchpreis-MwSt, der Betrag ist also plausibel. SP-01007 (IKEA 511,67 €) steht in der Kategorie Bewirtung und hat einen gemischten Steuersatz; SP-01011 hat Belegdatum 2023. Beides fällt im DATEV-Export auf.
+
+## 01.12.2026 – Phase 10: Power-BI-Bericht
+
+- Power BI Desktop (auf Noahs PC): Bericht als **Power-BI-Projekt (.pbip)** gespeichert. Datenmodell in TMDL (3 Tabellen, 2 Beziehungen, 6 Measures), Bericht im PBIR-Format (9 Visuals). Beides per Skript erzeugt (scripts/powerbi_generator.py), danach in Desktop geöffnet, aktualisiert und gespeichert.
+- **Problem:** Die Anmeldung in Power BI Desktop mit dem Uni-Konto klappte nicht, der Dataverse-Connector braucht sie aber. **Lösung:** Daten über die Dataverse-Web-API (Browser-Sitzung) als CSV exportiert, E-Mail-Adressen durch Namen ersetzt; Pfad als Parameter `DatenOrdner`. Produktiv: Umstellung auf `CommonDataService.Database`.
+- **Problem:** Im Speichern-Dialog ließ sich kein neuer Ordner anlegen. **Lösung:** Ordner vorher angelegt und den vollständigen Pfad ins Feld „Dateiname“ getippt.
+- Prüfung: Genehmigte Ausgaben 1.004,21 €, 1 offene Freigabe, Ø 16,4 Std. Durchlaufzeit (8 Belege), Ablehnungsquote 13 % (1 von 8). In Python aus der CSV nachgerechnet, alles gleich.
+- Der Bericht zeigt Datenfehler aus den Handytests (IKEA als Bewirtung, Belegdatum 2023/2025). Sie stehen in powerbi/README.md.

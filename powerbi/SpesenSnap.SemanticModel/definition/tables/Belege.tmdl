@@ -1,0 +1,163 @@
+table Belege
+	lineageTag: 94c9eedb-8038-5d51-8359-55060fbf012b
+
+	/// Summe der genehmigten und ausgezahlten Belege
+	measure 'Genehmigte Ausgaben' = CALCULATE(SUM(Belege[Bruttobetrag]), Belege[Status] IN {"Genehmigt", "Ausgezahlt"})
+		formatString: #,##0.00 "€";-#,##0.00 "€";#,##0.00 "€"
+		displayFolder: Kennzahlen
+		lineageTag: f0a21cb2-9e6c-5cfc-a1fd-407b2d26a405
+
+	measure 'Anzahl Belege' = COUNTROWS(Belege)
+		formatString: 0
+		displayFolder: Kennzahlen
+		lineageTag: d6508f27-4b11-5a20-8641-f984b804bc4b
+
+	/// Belege, die auf eine Entscheidung warten
+	measure 'Offene Freigaben' = CALCULATE(COUNTROWS(Belege), Belege[Status] = "Eingereicht") + 0
+		formatString: 0
+		displayFolder: Kennzahlen
+		lineageTag: 8c6b00b6-52ef-5ea7-9ac4-502924786695
+
+	/// Abgelehnt geteilt durch alle entschiedenen Belege
+	measure Ablehnungsquote = DIVIDE(CALCULATE(COUNTROWS(Belege), Belege[Status] = "Abgelehnt"), CALCULATE(COUNTROWS(Belege), Belege[Status] IN {"Genehmigt", "Ausgezahlt", "Abgelehnt"}))
+		formatString: 0 %
+		displayFolder: Kennzahlen
+		lineageTag: ddc39bbd-bac9-5d38-940c-bf55f3750395
+
+	/// Stunden vom Einreichen bis zur Entscheidung
+	measure 'Ø Durchlaufzeit (Std.)' = AVERAGEX(FILTER(Belege, NOT ISBLANK(Belege[Eingereicht am]) && NOT ISBLANK(Belege[Entschieden am])), (Belege[Entschieden am] - Belege[Eingereicht am]) * 24)
+		formatString: 0.0
+		displayFolder: Kennzahlen
+		lineageTag: cf9d689e-5015-5654-a725-826a1ad742cb
+
+	/// Anteil Belege, bei denen die KI-Erkennung lief und Werte geliefert hat
+	measure KI-Erkennungsquote = DIVIDE(CALCULATE(COUNTROWS(Belege), Belege[KI-Status] = "Erkannt"), CALCULATE(COUNTROWS(Belege), Belege[KI-Status] IN {"Erkannt", "Fehlgeschlagen", "Manuell"}))
+		formatString: 0 %
+		displayFolder: Kennzahlen
+		lineageTag: 903ab6ce-49ae-59b3-aa31-cadf865c6526
+
+	column Belegnummer
+		dataType: string
+		lineageTag: 7215bb2e-73e4-539c-b47c-4e478ef01011
+		summarizeBy: none
+		sourceColumn: Belegnummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Belegdatum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 48dfc81a-ec98-5b4a-87ce-6ebd96cab4a1
+		summarizeBy: none
+		sourceColumn: Belegdatum
+
+		variation Variation
+			isDefault
+			relationship: fff7c9a0-9c73-477c-a0ea-6dd730ecc661
+			defaultHierarchy: LocalDateTable_69dd0ad1-293d-43f9-97c6-06534f4006e4.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Händler
+		dataType: string
+		lineageTag: 4aa31e47-b06e-50fa-ac6a-40fecfc4c024
+		summarizeBy: none
+		sourceColumn: Haendler
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kategorie
+		dataType: string
+		lineageTag: 00fbd0ec-2fec-5ab1-9e72-24571de0a471
+		summarizeBy: none
+		sourceColumn: Kategorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bruttobetrag
+		dataType: decimal
+		formatString: #,##0.00 "€";-#,##0.00 "€";#,##0.00 "€"
+		lineageTag: 120b4693-e710-5214-ba8a-3fbad73ab27a
+		summarizeBy: sum
+		sourceColumn: Bruttobetrag
+
+		annotation SummarizationSetBy = Automatic
+
+	column MwSt
+		dataType: decimal
+		formatString: #,##0.00 "€";-#,##0.00 "€";#,##0.00 "€"
+		lineageTag: 9141a574-91bf-521b-aa75-8a03f55fd5a4
+		summarizeBy: sum
+		sourceColumn: MwSt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 12d67d16-df4a-5f1a-8d67-c0e91f051e05
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column KI-Status
+		dataType: string
+		lineageTag: e93665c6-a108-589c-8c93-f31d22d5652e
+		summarizeBy: none
+		sourceColumn: KI-Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zahlungsart
+		dataType: string
+		lineageTag: 8bb950e8-365b-5527-8620-813bcf9842e0
+		summarizeBy: none
+		sourceColumn: Zahlungsart
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eingereicht am'
+		dataType: dateTime
+		formatString: dd.MM.yyyy HH:mm
+		lineageTag: 700afef0-3394-50ee-86dc-d8b464a68347
+		summarizeBy: none
+		sourceColumn: Eingereicht am
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entschieden am'
+		dataType: dateTime
+		formatString: dd.MM.yyyy HH:mm
+		lineageTag: e9cf7dd8-cada-565c-a205-78b50e47dd18
+		summarizeBy: none
+		sourceColumn: Entschieden am
+
+		annotation SummarizationSetBy = Automatic
+
+	column Antragsteller
+		dataType: string
+		lineageTag: 84b2c63b-e567-53b3-a7ee-a98fbf9d6f4a
+		summarizeBy: none
+		sourceColumn: Antragsteller
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monat = FORMAT(Belege[Belegdatum], "yyyy-MM")
+		dataType: string
+		lineageTag: cbfc9cb7-bb62-5be1-aa97-6b644497560d
+		summarizeBy: none
+
+	partition Belege = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(DatenOrdner & "belege.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Kopf = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    Typen = Table.TransformColumnTypes(Kopf, {{"Belegnummer", type text}, {"Belegdatum", type date}, {"Haendler", type text}, {"Kategorie", type text}, {"Bruttobetrag", Currency.Type}, {"MwSt", Currency.Type}, {"Status", type text}, {"KI-Status", type text}, {"Zahlungsart", type text}, {"Eingereicht am", type datetime}, {"Entschieden am", type datetime}, {"Antragsteller", type text}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

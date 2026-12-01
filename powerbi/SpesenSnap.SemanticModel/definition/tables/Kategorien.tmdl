@@ -1,0 +1,31 @@
+table Kategorien
+	lineageTag: b36d0a76-bd0a-579b-87a4-9ffc3949bba4
+
+	column Kategorie
+		dataType: string
+		lineageTag: 6a4ecf8b-d975-5cc1-9ab1-516121953cbb
+		summarizeBy: none
+		sourceColumn: Kategorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sachkonto
+		dataType: string
+		lineageTag: dae4ce03-bcd1-5043-8eae-59f4f85ef125
+		summarizeBy: none
+		sourceColumn: Sachkonto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kategorien = m
+		mode: import
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents(DatenOrdner & "kategorien.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Kopf = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    Typen = Table.TransformColumnTypes(Kopf, {{"Kategorie", type text}, {"Sachkonto", type text}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

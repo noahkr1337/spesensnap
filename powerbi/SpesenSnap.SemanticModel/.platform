@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SpesenSnap"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e23c3f41-226c-4428-9709-ce7483993fb1"
+  }
+}

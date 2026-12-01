@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SpesenSnap"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "166290b7-56b3-4eb2-972e-f815aa6c1eca"
+  }
+}

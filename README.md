@@ -16,7 +16,7 @@ Spesenabrechnung kostet Zeit: Zettel sammeln, Beträge abtippen, der Freigabe hi
 - **Doppelbelege:** Gleicher Händler, gleiches Datum, gleicher Betrag → Warnung vor dem Einreichen.
 - **Buchhaltung:** genehmigte Belege im Zeitraum, „Ausgezahlt“ markieren, CSV für Excel und ein **DATEV-Export** (Buchungsstapel mit SKR03-Konten und Steuerschlüssel) · [docs/datev/](docs/datev/)
 - **Nachvollziehbar:** Jede Statusänderung und jede Erinnerung landet im **Belegverlauf**; die Detailansicht zeigt ihn als Zeitleiste (wer, wann, mit welchem Kommentar).
-- **Auswertung:** Summe, offene Freigaben, Ø Freigabedauer, Ablehnungsquote, Ausgaben nach Kategorie.
+- **Auswertung:** Summe, offene Freigaben, Ø Freigabedauer, Ablehnungsquote, Ausgaben nach Kategorie, in der App und zusätzlich als **Power-BI-Bericht** (Kategorie, Monat, Top-Händler) · [powerbi/](powerbi/)
 - **Chat-Assistent:** beantwortet „Wie viel habe ich im November abgerechnet?“ exakt aus der Datenbank, kennt die Spesenrichtlinie und vermerkt nach Rückfrage eine Erinnerung.
 
 ## Architektur
@@ -32,6 +32,7 @@ Spesenabrechnung kostet Zeit: Zettel sammeln, Beträge abtippen, der Freigabe hi
 | Flow „SSN Erinnerung“ | täglich 08:00, Belege > 3 Tage offen |
 | Flows „SSN Verlauf protokollieren“ / „SSN Verlauf Erinnerung“ | schreiben bei jeder Statusänderung bzw. Erinnerung einen Eintrag in den Belegverlauf |
 | Copilot-Studio-Agent | 4 Agent-Flows + Spesenrichtlinie · [agent/](agent/) |
+| Power BI Desktop | Bericht als Power-BI-Projekt (TMDL + PBIR), Daten per Dataverse-Export · [powerbi/](powerbi/) |
 
 ## Datenmodell
 
@@ -51,6 +52,8 @@ Status-Ablauf und Geschäftsregeln: [docs/konzept.md](docs/konzept.md)
 | ![Start](docs/screenshots/start.png) | ![Erfassen](docs/screenshots/erfassen.png) | ![Meine Belege](docs/screenshots/meine_belege.png) | ![Auswertung](docs/screenshots/auswertung.png) |
 
 Chat-Assistent: ![Agent](docs/screenshots/agent/T01_ausgaben_november.jpg)
+
+Power-BI-Bericht: ![Power BI](docs/screenshots/powerbi.png)
 
 ## Ergebnisse (gemessen, nicht geschätzt)
 
@@ -87,7 +90,7 @@ Kurz: Rollen in der App sind Komfort, echte Zugriffskontrolle bräuchte Datavers
 
 ## Roadmap
 
-Dataverse-Sicherheitsrollen · Agent mit Microsoft-Anmeldung und Veröffentlichung in Teams · zweite Freigabe ab 500 € · Warnung bei Belegen älter als 90 Tage · Power-BI-Bericht · Pipeline Dev → Test → Prod
+Dataverse-Sicherheitsrollen · Agent mit Microsoft-Anmeldung und Veröffentlichung in Teams · zweite Freigabe ab 500 € · Warnung bei Belegen älter als 90 Tage · Power BI direkt an Dataverse mit geplanter Aktualisierung · Pipeline Dev → Test → Prod
 
 ---
 Projekt im Rahmen des Studiums an der Universität Augsburg. Alle Firmen, Personen und Belege sind erfunden.
