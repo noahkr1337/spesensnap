@@ -11,7 +11,7 @@ Abschnitt „Projekte“. Bei Bewerbungen auf Power-Platform- oder Low-Code-Stel
 **SpesenSnap – Spesen-App mit KI-Belegerkennung** · Portfolio-Projekt · 11/2026 – 12/2026
 *Power Apps · Dataverse · Power Automate · AI Builder · Copilot Studio · Power BI*
 - Mobile Canvas-App (8 Screens) mit Dataverse-Datenmodell, drei Rollen, Doppelbeleg-Prüfung und lückenlosem Belegverlauf
-- KI-Belegerkennung mit AI Builder: vom Foto zum ausgefüllten Formular in 7–12 s; Betrag bei 14 von 15 Testbelegen korrekt, jeder Vorschlag wird vom Menschen bestätigt
+- KI-Belegerkennung mit AI Builder: Betrag bei 14 von 15 Testbelegen korrekt, jeder Vorschlag wird vom Menschen bestätigt; Nutzen per Stoppuhr gegen Handeingabe geprüft
 - Freigabe-Workflow in Power Automate mit Fallback-Genehmiger, Fehlerbehandlung und täglicher Erinnerung; 6/6 Workflow-Tests bestanden
 - Chat-Assistent in Copilot Studio mit 4 Agent-Flows: exakte Summen aus der Datenbank, Zugriff nur auf eigene Belege; 12/12 Testfälle bestanden
 - DATEV-Export (Buchungsstapel, SKR03) und Power-BI-Bericht, als Power-BI-Projekt in Git versioniert
@@ -21,7 +21,7 @@ Abschnitt „Projekte“. Bei Bewerbungen auf Power-Platform- oder Low-Code-Stel
 
 **SpesenSnap – Spesen-App mit KI-Belegerkennung** · Portfolio-Projekt · 11/2026 – 12/2026
 - Mobile Power-Apps-Lösung mit Dataverse, KI-Belegerkennung (AI Builder), Freigabe-Workflow (Power Automate), Chat-Assistent (Copilot Studio) und Power-BI-Bericht
-- Gemessen: Foto bis ausgefülltes Formular in 7–12 s; 6/6 Workflow- und 12/12 Agent-Tests bestanden
+- Gemessen: Betrag bei 14 von 15 Testbelegen richtig erkannt; 6/6 Workflow- und 12/12 Agent-Tests bestanden
 - github.com/noahkr1337/spesensnap · Demo-Video: youtu.be/_A3UUR_Rngw
 
 **Abschnitt „Kenntnisse“**
